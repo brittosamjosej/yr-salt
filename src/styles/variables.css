@@ -1,0 +1,24 @@
+:root {
+  /* Color Palette */
+  --color-primary: #0077be;    /* Ocean Blue */
+  --color-secondary: #ffffff;  /* Salt White */
+  --color-accent: #ffd700;     /* Gold - Premium feel */
+  --color-dark: #0a192f;       /* Deep Navy - Background */
+  --color-glass: rgba(255, 255, 255, 0.1);
+  --color-text: #e6f1ff;       
+  --color-text-muted: #8892b0;
+
+  /* Typography */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Spacing */
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 32px;
+  --spacing-xl: 64px;
+
+  /* Animation */
+  --transition-speed: 0.3s;
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
