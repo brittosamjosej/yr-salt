@@ -47,7 +47,7 @@ const Loader = ({ progress = 0 }) => {
                 color: 'white',
                 marginBottom: '1rem'
             }}>
-                YR SALT
+                RAMESH SALT
             </h2>
 
             <div style={{

@@ -13,13 +13,13 @@ const Home = () => {
 
             {/* 3D Background */}
             <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0 }}>
-                <Canvas camera={{ position: [0, 0, isMobile ? 8 : 6] }} gl={{ antialias: true, alpha: true }}>
+                <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, isMobile ? 8 : 6] }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
                     <fog attach="fog" args={['#0a192f', 5, 15]} />
                     <ambientLight intensity={0.4} color="#e6f1ff" />
                     <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={2} color="#ffd700" />
                     <pointLight position={[-10, -10, -10]} intensity={1} color="#0077be" />
 
-                    <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+                    <Stars radius={100} depth={50} count={isMobile ? 1000 : 5000} factor={4} saturation={0} fade speed={1} />
 
                     {/* Main Crystal - Scaled down on mobile */}
                     <SaltCrystal scale={isMobile ? 0.6 : 1} />
@@ -75,7 +75,7 @@ const Home = () => {
                             marginRight: 'auto'
                         }}
                     >
-                        PREMIER MANUFACTURERS & EXPORTERS | FROM THOOTHUKUDI TO THE WORLD
+                        PREMIER MANUFACTURERS & EXPORTERS FROM TUTICORIN (THOOTHUKUDI) TO THE WORLD
                     </motion.p>
 
                     <motion.div

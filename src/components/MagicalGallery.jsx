@@ -99,8 +99,8 @@ const MagicalGallery = () => {
                 transform: isMobile ? 'scale(0.8)' : 'scale(1)'
             }}>
                 <FloatingBag
-                    src="/textures/bag_yellow.png"
-                    alt="Standard Salt"
+                    src="/textures/bag_aquaculture.jpg"
+                    alt="Aquaculture Salt - 50 KG"
                     delay={0}
                     xOffset={20}
                     rotation={-5}
@@ -109,8 +109,8 @@ const MagicalGallery = () => {
 
                 <div style={{ position: 'relative', zIndex: 10 }}>
                     <FloatingBag
-                        src="/textures/bag_crystal.png"
-                        alt="Crystal Salt"
+                        src="/textures/bag_pickling.jpg"
+                        alt="Pickling Salt - NEWESH 50 KG"
                         delay={1}
                         xOffset={0}
                         rotation={0}
@@ -135,8 +135,8 @@ const MagicalGallery = () => {
                 </div>
 
                 <FloatingBag
-                    src="/textures/bag_powder.png"
-                    alt="Powder Salt"
+                    src="/textures/bag_crystal_new.jpg"
+                    alt="Non-Iodised Crystal Salt - 50 KG"
                     delay={0.5}
                     xOffset={-20}
                     rotation={5}

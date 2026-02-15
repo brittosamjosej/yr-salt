@@ -26,11 +26,14 @@ const MagicParticles = () => {
             mouse.x = e.x;
             mouse.y = e.y;
 
-            // Create particles on move
-            for (let i = 0; i < 3; i++) {
+            // Create particles on move - limit spread for performance
+            const isMobile = window.innerWidth < 768;
+            const count = isMobile ? 1 : 3;
+            for (let i = 0; i < count; i++) {
                 particles.push(new Particle(mouse.x, mouse.y));
             }
         };
+        // Throttle mousemove slightly if needed, but reducing count is usually enough
         window.addEventListener('mousemove', handleMouseMove);
 
         class Particle {

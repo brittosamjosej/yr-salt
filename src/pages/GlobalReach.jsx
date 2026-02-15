@@ -138,7 +138,7 @@ const GlobalReach = () => {
                     >
                         <h1 style={{ fontSize: isMobile ? '2rem' : '3.5rem', marginBottom: '1rem' }}>Manufacturing & <span style={{ color: 'var(--color-accent)' }}>Global Export</span></h1>
                         <p style={{ fontSize: isMobile ? '1rem' : '1.2rem', color: 'var(--color-text-muted)', lineHeight: '1.6' }}>
-                            From Tuticorin to the World. YR Salt is a trusted partner for international markets.
+                            From Tuticorin to the World. Ramesh Salt is a trusted partner for international markets.
                         </p>
                         {!isMobile && (
                             <ul style={{ marginTop: '2rem', color: 'var(--color-text)', listStyle: 'none' }}>

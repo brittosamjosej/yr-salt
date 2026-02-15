@@ -62,7 +62,10 @@ function BrinePool({ position, size = [5, 8] }) {
     );
 }
 
+import useMobile from '../../hooks/useMobile';
+
 export const SaltPanScene = () => {
+    const isMobile = useMobile();
     return (
         <div style={{ height: '600px', width: '100%', position: 'relative', background: 'radial-gradient(circle at top, #87CEEB 0%, #E0F7FA 100%)' }}>
             <Canvas shadows camera={{ position: [12, 8, 12], fov: 40 }}>
@@ -93,7 +96,9 @@ export const SaltPanScene = () => {
                 <BrinePool position={[-8, 0, -2]} size={[4, 6]} />
                 <BrinePool position={[0, 0, -8]} size={[6, 4]} />
 
-                <ContactShadows resolution={1024} scale={50} blur={2} opacity={0.5} far={10} color="#000000" />
+                {!isMobile && (
+                    <ContactShadows resolution={512} scale={50} blur={2} opacity={0.5} far={10} color="#000000" />
+                )}
 
                 <Environment preset="park" /> {/* Natural outdoor lighting */}
                 <OrbitControls

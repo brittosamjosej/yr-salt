@@ -64,17 +64,17 @@ const QualityAnalytics = () => {
                 }}>
                     <h4 style={{ marginBottom: '2rem', color: 'white', letterSpacing: '1px' }}>COMPARATIVE ANALYSIS</h4>
 
-                    <Bar label="Sodium Chloride (NaCl) - YR Salt" value="99.2%" max={100} color="var(--color-primary)" delay={0.2} />
+                    <Bar label="Sodium Chloride (NaCl) - Ramesh Salt" value="99.2%" max={100} color="var(--color-primary)" delay={0.2} />
                     <Bar label="Sodium Chloride (NaCl) - Standard Market" value="96.5%" max={100} color="#555" delay={0.3} />
 
                     <div style={{ height: '1rem' }}></div>
 
-                    <Bar label="Whiteness Index - YR Salt" value="98.0" max={100} color="var(--color-accent)" delay={0.5} />
+                    <Bar label="Whiteness Index - Ramesh Salt" value="98.0" max={100} color="var(--color-accent)" delay={0.5} />
                     <Bar label="Whiteness Index - Unrefined" value="82.0" max={100} color="#555" delay={0.6} />
 
                     <div style={{ height: '1rem' }}></div>
 
-                    <Bar label="Insoluble Matter - YR Salt" value="0.03%" max={1} color="#4caf50" delay={0.8} />
+                    <Bar label="Insoluble Matter - Ramesh Salt" value="0.03%" max={1} color="#4caf50" delay={0.8} />
                     {/* Scale adjusted visually for small values */}
                 </div>
             </div>

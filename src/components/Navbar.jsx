@@ -57,7 +57,7 @@ const Navbar = () => {
                 }}
             >
                 <Link to="/" style={{ textDecoration: 'none', zIndex: 1001, display: 'flex', alignItems: 'center' }}>
-                    <img src={logo} alt="YR Salt" style={{ height: isMobile ? '40px' : '50px', objectFit: 'contain' }} />
+                    <img src={logo} alt="Ramesh Salt" style={{ height: isMobile ? '40px' : '50px', objectFit: 'contain' }} />
                 </Link>
 
                 {/* Desktop Menu */}

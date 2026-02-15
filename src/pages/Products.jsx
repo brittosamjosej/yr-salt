@@ -6,52 +6,184 @@ import useMobile from '../hooks/useMobile';
 const products = [
     {
         id: 1,
-        name: 'Crystal Salt',
-        category: 'Edible',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sea_salt_large_grain_V1.jpg',
-        desc: 'Natural, coarse salt perfect for traditional cooking.',
-        specs: { nacl: '98.5%', moisture: '3.5%', whiteness: '85', iodine: 'N/A' }
+        name: 'Free Flow Fine Salt',
+        category: 'Edible & Industrial',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salt_in_a_bowl.jpg',
+        desc: 'We are the quality FREE FLOW FINE SALT Manufacturers and Exporters in Tuticorin. Fine salt is extracted from free flow salt, making it a staple in food processing. It has also been used in tanning, pottery and bleaching, soap. Today, it is widely used in the chemical industry.',
+        specs: { nacl: '99.2%', moisture: '0.2%', whiteness: '96', texture: 'Fine Flow' },
+        applications: [
+            'Food Processing',
+            'Poultry Feed Manufacturing',
+            'Cattle Feed Manufacturing',
+            'Water-Softening',
+            'Pharmaceuticals',
+            'Textile Dyeing',
+            'Electrolysis',
+            'Tanning',
+            'Detergents'
+        ],
+        useCases: [
+            {
+                title: 'Food Industry - Automated Processing',
+                description: 'Simplifies bulk handling with automated systems for precise dispensing',
+                metrics: '15-20% reduction in salt wastage • 10% increase in processing speed'
+            },
+            {
+                title: 'De-Icing & Road Safety',
+                description: 'Even distribution via automated spreaders for efficient ice melting',
+                metrics: '25% reduction in salt usage • Faster ice melting times'
+            },
+            {
+                title: 'Chemical Manufacturing',
+                description: 'Ensures precise dosing critical for product quality and stable reactions',
+                metrics: 'Improved process stability • Reduced downtime'
+            },
+            {
+                title: 'Water Treatment',
+                description: 'Reliable flow ensures continuous operation with reduced maintenance',
+                metrics: '12% increase in operational efficiency • Fewer interruptions'
+            },
+            {
+                title: 'Agriculture & Fertilizers',
+                description: 'Easy application via automated systems for better distribution accuracy',
+                metrics: '20% increase in application efficiency • Better crop outcomes'
+            }
+        ]
     },
     {
         id: 2,
-        name: 'Free-Flow Iodized',
-        category: 'Edible',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salt_in_a_bowl.jpg',
-        desc: 'Refined, enriched with iodine for daily health.',
-        specs: { nacl: '99.2%', moisture: '0.2%', whiteness: '96', iodine: '30ppm' }
+        name: 'Powder Salt',
+        category: 'Edible & Industrial',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Agarose_powder.jpg',
+        desc: 'We are the quality crystal powder salt Manufacturers and Exporters in Tuticorin. The fine texture of crystal powder salt makes it a staple in food processing. It has also been used in tanning, pottery and bleaching, soap. Today, it is widely used in the chemical industry.',
+        specs: { nacl: '99.0%', moisture: '0.15%', whiteness: '98', mesh: '200' },
+        applications: [
+            'Food Processing',
+            'Poultry Feed Manufacturing',
+            'Cattle Feed Manufacturing',
+            'Water-Softening',
+            'Pharmaceuticals',
+            'Textile Dyeing',
+            'Electrolysis',
+            'Tanning',
+            'Detergents',
+            'Pigments',
+            'Demineralization of Water',
+            'Deicing and Various Industries'
+        ]
     },
     {
         id: 3,
-        name: 'Industrial Salt',
-        category: 'Industrial',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/San_diego_bay_salt_pile.jpg',
-        desc: 'High purity NaCl for chemical and textile industries.',
-        specs: { nacl: '99.5%', moisture: '0.5%', whiteness: '94', calcium: '0.1%' }
+        name: 'Celtic Sea Salt',
+        category: 'Edible',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sea_salt_large_grain_V1.jpg',
+        desc: 'We are the quality celtic sea salt Manufacturers and Exporters in Tuticorin. Celtic sea salt is rich in electrolytes like sodium, potassium, and magnesium. These minerals play important roles in maintaining fluid balance in the body, supporting nerve function, and aiding muscle activity. Celtic sea salt is typically not iodized, small size and light weight.',
+        specs: { electrolytes: 'Rich', size: 'Small', weight: 'Light', iodine: 'Non-Iodized' },
+        applications: [
+            'Health & Wellness',
+            'Premium Culinary Use',
+            'Mineral Supplementation',
+            'Electrolyte Balance'
+        ]
     },
     {
         id: 4,
-        name: 'Powder Salt',
-        category: 'Edible',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Agarose_powder.jpg',
-        desc: 'Fine grain salt for instant solubility.',
-        specs: { nacl: '99.0%', moisture: '0.15%', whiteness: '98', mesh: '200' }
+        name: 'Non-Iodised Sea Salt',
+        category: 'Edible & Industrial',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/San_diego_bay_salt_pile.jpg',
+        desc: 'Quality sea salt - a minimally processed salt produced by evaporating seawater without the addition of iodine or artificial anti-caking agents.',
+        specs: { nacl: '98.5%', processing: 'Minimal', additives: 'None', iodine: 'Non-Iodized' },
+        applications: [
+            'Food Processing',
+            'Poultry Feed Manufacturing',
+            'Cattle Feed Manufacturing',
+            'Water-Softening',
+            'Pharmaceuticals',
+            'Textile Dyeing',
+            'Electrolysis',
+            'Tanning',
+            'Detergents',
+            'Pigments',
+            'Demineralization of Water',
+            'Deicing and Various Industries'
+        ]
     },
     {
         id: 5,
-        name: 'Gypsum',
-        category: 'Raw Material',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rock_gypsum_(gyprock)_1.jpg?width=800',
-        desc: 'Marine gypsum for cement and fertilizer industries.',
-        specs: { purity: '96%', so3: '42%', moisture: '2%', color: 'Off-white' }
+        name: 'Non-Iodised Crystal Salt',
+        category: 'Edible & Industrial',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rock_salt_(halitite)_7.jpg?width=800',
+        desc: 'Quality Crystal salt - a mineral-rich salt valued for its large crystal structure and lack of intensive processing. Its uses span culinary arts and industrial applications.',
+        specs: { nacl: '98.5%', structure: 'Large Crystal', processing: 'Minimal', iodine: 'Non-Iodized' },
+        applications: [
+            'Food Processing',
+            'Poultry Feed Manufacturing',
+            'Cattle Feed Manufacturing',
+            'Water-Softening',
+            'Pharmaceuticals',
+            'Textile Dyeing',
+            'Electrolysis',
+            'Tanning',
+            'Detergents',
+            'Pigments',
+            'Demineralization of Water',
+            'Deicing and Various Industries'
+        ]
     },
     {
         id: 6,
-        name: 'Crushed Salt',
+        name: 'Non-Iodised Free Flow Salt',
         category: 'Industrial',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rock_salt_(halitite)_7.jpg?width=800',
-        desc: 'Specific grain sizes for specialized applications.',
-        specs: { nacl: '99.0%', moisture: '3%', mesh: 'Custom', insolubles: '0.1%' }
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salt_Farmers_-_Pak_Thale-edit1.jpg',
+        desc: 'We are the quality free flow salt Manufacturers and Exporters in Tuticorin. Free flow salt is produced in this factory. Its raw material is crystal salt. It has also been used in tanning, pottery and bleaching, soap. Today, it is widely used in the chemical industry. Low PPM Free flow Salt used for Textile Dyeing.',
+        specs: { nacl: '99.0%', ppm: 'Low', source: 'Crystal Salt', iodine: 'Non-Iodized' },
+        applications: [
+            'Textile Dyeing (Low PPM)',
+            'Food Processing',
+            'Poultry Feed Manufacturing',
+            'Cattle Feed Manufacturing',
+            'Water-Softening',
+            'Pharmaceuticals',
+            'Electrolysis',
+            'Tanning',
+            'Detergents',
+            'Pigments',
+            'Demineralization of Water'
+        ]
     },
+    {
+        id: 7,
+        name: 'Aquaculture Salt',
+        category: 'Specialized',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sea_salt_large_grain_V1.jpg',
+        desc: 'We produce salt specifically for Aquaculture, in which the magnesium, calcium, and all other components are of superior quality.',
+        specs: { magnesium: 'Superior', calcium: 'Superior', quality: 'Premium', purpose: 'Aquaculture' },
+        applications: [
+            'Fish Farming',
+            'Shrimp Cultivation',
+            'Marine Aquaculture',
+            'Water Quality Management'
+        ]
+    },
+    {
+        id: 8,
+        name: 'Pickling Salt',
+        category: 'Edible',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salt_shaker_on_white_background.jpg',
+        desc: 'We Manufacturing salt specifically for pickle produce. We produce high-quality salt specifically for this purpose, with low moisture content and insoluble. Two type of salt we supply for pickling: superior quality crystal salt and superior quality free flow salt.',
+        specs: { moisture: 'Low', insolubles: 'Minimal', quality: 'Superior', types: '2 Variants' },
+        applications: [
+            'Pickle Production',
+            'Food Preservation',
+            'Uniform Seasoning',
+            'Automated Production Lines (Snacks, Chips, Popcorn)',
+            'Blending and Mixing',
+            'Dry Soup Mixes',
+            'Instant Beverages',
+            'Professional Kitchens',
+            'Restaurant & Hotel Chains'
+        ]
+    }
 ];
 
 const ProductCard = ({ product, onClick }) => (
@@ -182,6 +314,60 @@ const ProductModal = ({ product, onClose }) => (
                     ))}
                 </div>
             </div>
+
+            {product.applications && (
+                <div style={{ marginTop: '2rem', background: 'rgba(255,255,255,0.05)', borderRadius: '10px', padding: '1.5rem' }}>
+                    <h4 style={{ marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem' }}>Applications</h4>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                        {product.applications.map((app, index) => (
+                            <div key={index} style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                color: 'var(--color-text-muted)',
+                                fontSize: '0.9rem'
+                            }}>
+                                <span style={{ color: 'var(--color-accent)', marginRight: '0.5rem' }}>•</span>
+                                {app}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {product.useCases && (
+                <div style={{ marginTop: '2rem', background: 'linear-gradient(135deg, rgba(0,119,190,0.1) 0%, rgba(255,215,0,0.1) 100%)', borderRadius: '10px', padding: '1.5rem', border: '1px solid rgba(255,215,0,0.2)' }}>
+                    <h4 style={{ marginBottom: '1rem', borderBottom: '1px solid rgba(255,215,0,0.3)', paddingBottom: '0.5rem', color: 'var(--color-accent)' }}>
+                        🎯 Real-World Use Cases & Outcomes
+                    </h4>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                        {product.useCases.map((useCase, index) => (
+                            <div key={index} style={{
+                                background: 'rgba(0,0,0,0.3)',
+                                borderRadius: '8px',
+                                padding: '1rem',
+                                borderLeft: '3px solid var(--color-primary)'
+                            }}>
+                                <h5 style={{ color: 'white', marginBottom: '0.5rem', fontSize: '1rem' }}>
+                                    {useCase.title}
+                                </h5>
+                                <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+                                    {useCase.description}
+                                </p>
+                                <div style={{
+                                    background: 'rgba(0,119,190,0.2)',
+                                    padding: '0.5rem 0.75rem',
+                                    borderRadius: '5px',
+                                    fontSize: '0.85rem',
+                                    color: 'var(--color-accent)',
+                                    fontWeight: 'bold'
+                                }}>
+                                    📊 {useCase.metrics}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             <div style={{ marginTop: '2rem', textAlign: 'center' }}>
                 <button style={{

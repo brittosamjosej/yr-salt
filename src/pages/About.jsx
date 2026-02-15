@@ -73,23 +73,28 @@ const About = () => {
                 <QualityAnalytics />
             </div>
 
-            <Section title="The Beginning" image="https://commons.wikimedia.org/wiki/Special:FilePath/Salt_Pans_of_Tuticorin_2.jpg">
+            <Section title="Quality Manufacturing & Export" image="https://commons.wikimedia.org/wiki/Special:FilePath/Salt_Pans_of_Tuticorin_2.jpg">
                 <p style={{ fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '1rem' }}>
-                    Established in 1965 (and with roots tracing back to 1935), YR Salt Works began with a simple mission: to harness the pristine waters of the Tuticorin coast to produce the finest quality salt.
+                    We are the quality salt Manufacturers and Exporters in Tuticorin. Our facility produces a wide range of premium salt products extracted from the pristine waters along the Tuticorin coast.
+                </p>
+                <p style={{ fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '1rem' }}>
+                    From free flow fine salt to specialized products like Celtic Sea Salt and Aquaculture Salt, our extensive product line serves diverse industries including food processing, pharmaceuticals, textile dyeing, and chemical manufacturing.
                 </p>
                 <p style={{ fontSize: '1.1rem', lineHeight: '1.6' }}>
-                    What started as a modest salt pan operation has grown into a premier manufacturing and export house, respected across India for its integrity and consistency.
+                    Our products are trusted globally for their purity, consistency, and versatility across multiple applications.
                 </p>
             </Section>
 
-            <Section title="Modern Production" align="right" image="https://commons.wikimedia.org/wiki/Special:FilePath/Salt_factory,_Middlewich_(2).jpg">
-                <p style={{ fontSize: '1.1rem', lineHeight: '1.6' }}>
-                    Today, our facility in Arumuganeri boasts a production capacity of over 50,000 tons per annum. We utilize advanced refining technology to ensure our salt meets strict international standards (99.0% NaCl).
+            <Section title="Diverse Product Portfolio" align="right" image="https://commons.wikimedia.org/wiki/Special:FilePath/Salt_factory,_Middlewich_(2).jpg">
+                <p style={{ fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '1rem' }}>
+                    Our state-of-the-art production facility manufactures a comprehensive range of salt products to meet the exact needs of our diverse clientele across food processing, industrial, and specialized sectors.
                 </p>
                 <ul style={{ marginTop: '1rem', listStyle: 'none' }}>
-                    <li style={{ marginBottom: '0.5rem' }}>✓ Iodized & Free-Flow Process</li>
-                    <li style={{ marginBottom: '0.5rem' }}>✓ Triple Refined Quality</li>
-                    <li style={{ marginBottom: '0.5rem' }}>✓ Automated Packaging</li>
+                    <li style={{ marginBottom: '0.5rem' }}>✓ Free Flow Fine Salt & Powder Salt</li>
+                    <li style={{ marginBottom: '0.5rem' }}>✓ Celtic Sea Salt & Crystal Salt</li>
+                    <li style={{ marginBottom: '0.5rem' }}>✓ Non-Iodised Varieties for Industrial Use</li>
+                    <li style={{ marginBottom: '0.5rem' }}>✓ Aquaculture Salt & Pickling Salt</li>
+                    <li style={{ marginBottom: '0.5rem' }}>✓ Low PPM Salt for Textile Dyeing</li>
                 </ul>
             </Section>
 
@@ -101,7 +106,7 @@ const About = () => {
 
             <Section title="Our Promise" image="https://commons.wikimedia.org/wiki/Special:FilePath/Salt_crystals_on_the_hand.jpg">
                 <p style={{ fontSize: '1.1rem', lineHeight: '1.6' }}>
-                    We believe in purity above all. Whether it's for your kitchen or your factory, YR Salt delivers uncompromised quality, backed by decades of expertise and trust.
+                    We believe in purity above all. Whether it's for your kitchen or your factory, Ramesh Salt delivers uncompromised quality, backed by decades of expertise and trust.
                 </p>
             </Section>
 

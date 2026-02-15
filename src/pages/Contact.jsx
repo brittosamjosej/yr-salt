@@ -84,12 +84,12 @@ const Contact = () => {
 
                     <div style={{ marginBottom: '2rem' }}>
                         <h3 style={{ color: 'var(--color-secondary)', marginBottom: '0.5rem' }}>Head Office</h3>
-                        <p style={{ color: 'var(--color-text-muted)' }}>Arumuganeri, Thoothukudi<br />Tamil Nadu, India - 628202</p>
+                        <p style={{ color: 'var(--color-text-muted)' }}>A25, Sami Nager, Mullakadu, Thoothukudi<br />Tamil Nadu, India</p>
                     </div>
 
                     <div style={{ marginBottom: '2rem' }}>
                         <h3 style={{ color: 'var(--color-secondary)', marginBottom: '0.5rem' }}>Contact</h3>
-                        <p style={{ color: 'var(--color-text-muted)' }}>+91 98765 43210 (Jenson)</p>
+                        <p style={{ color: 'var(--color-text-muted)' }}>+91 9500117144</p>
                         <p style={{ color: 'var(--color-text-muted)' }}>info@yrsalt.com</p>
                     </div>
                 </motion.div>
@@ -128,7 +128,7 @@ const Contact = () => {
                         </div>
                     ) : (
                         <form onSubmit={handleSubmit}>
-                            <input type="hidden" name="_subject" value="New Enquiry from YR Salt Website" />
+                            <input type="hidden" name="_subject" value="New Enquiry from Ramesh Salt Website" />
                             <input type="hidden" name="_captcha" value="false" />
                             <input type="hidden" name="_template" value="table" />
 

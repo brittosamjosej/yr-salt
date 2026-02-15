@@ -16,8 +16,8 @@ const Footer = () => {
             alignItems: 'center',
             gap: '1rem'
         }}>
-            <img src={logo} alt="YR Salt" style={{ height: '40px', opacity: 0.8 }} />
-            <p>&copy; {new Date().getFullYear()} YR Salt Works | Manufacturers & Exporters. All rights reserved.</p>
+            <img src={logo} alt="Ramesh Salt" style={{ height: '40px', opacity: 0.8 }} />
+            <p>&copy; {new Date().getFullYear()} Ramesh Salt | Manufacturers & Exporters. All rights reserved.</p>
         </footer>
     );
 };

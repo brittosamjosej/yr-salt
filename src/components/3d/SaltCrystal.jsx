@@ -37,22 +37,41 @@ export function SaltCrystal(props) {
     );
 }
 
-const CrystalMaterial = () => (
-    <MeshTransmissionMaterial
-        backside
-        samples={16}
-        thickness={2}
-        chromaticAberration={0.4} // Prism effect
-        anisotropy={0.5}
-        distortion={0.5}
-        distortionScale={0.5}
-        temporalDistortion={0.1}
-        ior={1.5}
-        transmission={1}
-        background={'#0a192f'}
-        color="#e6f1ff"
-        roughness={0.1}
-        clearcoat={1}
-        clearcoatRoughness={0}
-    />
-);
+import useMobile from '../../hooks/useMobile';
+
+const CrystalMaterial = () => {
+    const isMobile = useMobile();
+
+    if (isMobile) {
+        // High-performance shiny material for mobile
+        return (
+            <meshStandardMaterial
+                color="#f0f8ff"
+                roughness={0.1}
+                metalness={0.8}
+                emissive="#ffffff"
+                emissiveIntensity={0.2}
+            />
+        );
+    }
+
+    return (
+        <MeshTransmissionMaterial
+            backside
+            samples={16}
+            thickness={2}
+            chromaticAberration={0.4}
+            anisotropy={0.5}
+            distortion={0.5}
+            distortionScale={0.5}
+            temporalDistortion={0.1}
+            ior={1.5}
+            transmission={1}
+            background={'#0a192f'}
+            color="#e6f1ff"
+            roughness={0.1}
+            clearcoat={1}
+            clearcoatRoughness={0}
+        />
+    );
+};
