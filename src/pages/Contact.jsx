@@ -40,7 +40,7 @@ const Contact = () => {
         const formData = new FormData(e.target);
 
         try {
-            const response = await fetch("https://formsubmit.co/ajax/yrsalttrader@gmail.com", {
+            const response = await fetch("https://formsubmit.co/ajax/rameshsalttrader@gmail.com", {
                 method: "POST",
                 body: formData,
                 headers: {
@@ -90,7 +90,7 @@ const Contact = () => {
                     <div style={{ marginBottom: '2rem' }}>
                         <h3 style={{ color: 'var(--color-secondary)', marginBottom: '0.5rem' }}>Contact</h3>
                         <p style={{ color: 'var(--color-text-muted)' }}>+91 9500117144</p>
-                        <p style={{ color: 'var(--color-text-muted)' }}>info@yrsalt.com</p>
+                        <p style={{ color: 'var(--color-text-muted)' }}>info@rameshsalt.com</p>
                     </div>
                 </motion.div>
 
