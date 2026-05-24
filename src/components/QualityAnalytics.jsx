@@ -23,11 +23,13 @@ const QualityAnalytics = () => {
 
     return (
         <div style={{
-            background: 'linear-gradient(145deg, #1a2a3a 0%, #0d1520 100%)',
-            borderRadius: '20px',
-            padding: isMobile ? '1.5rem' : '3rem',
-            border: '1px solid rgba(255,255,255,0.05)',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.3)',
+            background: 'var(--color-card-bg)',
+            backdropFilter: 'saturate(180%) blur(20px)',
+            WebkitBackdropFilter: 'saturate(180%) blur(20px)',
+            borderRadius: '28px',
+            padding: isMobile ? '30px 20px' : '40px',
+            border: '1px solid var(--color-card-border)',
+            boxShadow: '0 25px 50px var(--color-card-shadow)',
             maxWidth: '1000px',
             margin: '0 auto'
         }}>
@@ -35,9 +37,9 @@ const QualityAnalytics = () => {
                 {/* Header */}
                 <div style={{ flex: 1, minWidth: isMobile ? '100%' : '300px' }}>
                     <h3 style={{ fontSize: isMobile ? '1.5rem' : '2rem', marginBottom: '1rem', color: 'var(--color-primary)' }}>
-                        Scientific <span style={{ color: 'white' }}>Purity</span>
+                        Scientific <span style={{ color: 'var(--color-text)' }}>Purity</span>
                     </h3>
-                    <p style={{ color: '#aaa', lineHeight: '1.6', marginBottom: '2rem' }}>
+                    <p style={{ color: 'var(--color-text-muted)', lineHeight: '1.6', marginBottom: '2rem' }}>
                         Our triple-refining process achieves chemical purity that exceeds international food safety standards. We consistently monitor limits for heavy metals and insoluble matter.
                     </p>
 
@@ -57,12 +59,12 @@ const QualityAnalytics = () => {
                 <div style={{
                     flex: 1.2,
                     minWidth: isMobile ? '100%' : '300px',
-                    borderLeft: isMobile ? 'none' : '1px solid rgba(255,255,255,0.1)',
-                    borderTop: isMobile ? '1px solid rgba(255,255,255,0.1)' : 'none',
+                    borderLeft: isMobile ? 'none' : '1px solid var(--color-glass-border)',
+                    borderTop: isMobile ? '1px solid var(--color-glass-border)' : 'none',
                     paddingLeft: isMobile ? '0' : '2rem',
                     paddingTop: isMobile ? '2rem' : '0'
                 }}>
-                    <h4 style={{ marginBottom: '2rem', color: 'white', letterSpacing: '1px' }}>COMPARATIVE ANALYSIS</h4>
+                    <h4 style={{ marginBottom: '2rem', color: 'var(--color-text)', letterSpacing: '1px' }}>COMPARATIVE ANALYSIS</h4>
 
                     <Bar label="Sodium Chloride (NaCl) - Ramesh Salt" value="99.2%" max={100} color="var(--color-primary)" delay={0.2} />
                     <Bar label="Sodium Chloride (NaCl) - Standard Market" value="96.5%" max={100} color="#555" delay={0.3} />
@@ -79,9 +81,9 @@ const QualityAnalytics = () => {
                 </div>
             </div>
 
-            <div style={{ marginTop: '2rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: '#555', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? '0.5rem' : '0' }}>
+            <div style={{ marginTop: '2rem', paddingTop: '1rem', borderTop: '1px solid var(--color-glass-border)', display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'var(--color-text-muted)', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? '0.5rem' : '0' }}>
                 <span>*Tested via IS 253:2014 Method</span>
-                <span>Lab Certified: ISO/IEC 17025</span>
+                <span>Lab Tested Quality Protocols</span>
             </div>
         </div>
     );

@@ -1,15 +1,16 @@
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Html, Sphere, Line } from '@react-three/drei';
 import { motion } from 'framer-motion';
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, Suspense } from 'react';
 import * as THREE from 'three';
+import useMobile from '../hooks/useMobile';
 
 const locations = [
     { name: 'Tuticorin (HQ)', lat: 8.7642, lon: 78.1348, isHQ: true },
-    { name: 'UAE', lat: 23.4241, lon: 53.8478 },
+    { name: 'UAE Hub', lat: 23.4241, lon: 53.8478 },
     { name: 'Singapore', lat: 1.3521, lon: 103.8198 },
-    { name: 'USA', lat: 37.0902, lon: -95.7129 },
-    { name: 'UK', lat: 55.3781, lon: -3.4360 },
+    { name: 'USA Port', lat: 37.0902, lon: -95.7129 },
+    { name: 'UK Hub', lat: 55.3781, lon: -3.4360 },
     { name: 'Australia', lat: -25.2744, lon: 133.7751 },
     { name: 'Malaysia', lat: 4.2105, lon: 101.9758 },
 ];
@@ -28,14 +29,14 @@ const Arc = ({ start, end }) => {
         const startVec = latLonToVector3(start.lat, start.lon, 2);
         const endVec = latLonToVector3(end.lat, end.lon, 2);
 
-        // Create a curve
-        const midPoint = startVec.clone().add(endVec).multiplyScalar(0.5).normalize().multiplyScalar(2.8); // Higher arc
+        // Create a bezier curve arc rising from the globe surface
+        const midPoint = startVec.clone().add(endVec).multiplyScalar(0.5).normalize().multiplyScalar(2.8);
         const curve = new THREE.QuadraticBezierCurve3(startVec, midPoint, endVec);
         return curve.getPoints(50);
     }, [start, end]);
 
     return (
-        <Line points={points} color="#ffd700" lineWidth={1} transparent opacity={0.6} />
+        <Line points={points} color="var(--color-accent)" lineWidth={1.2} transparent opacity={0.65} />
     );
 };
 
@@ -45,16 +46,17 @@ const LocationMarker = ({ loc }) => {
         <group position={pos}>
             <mesh>
                 <sphereGeometry args={[loc.isHQ ? 0.05 : 0.03]} />
-                <meshBasicMaterial color={loc.isHQ ? "#ffd700" : "#ffffff"} />
+                <meshBasicMaterial color={loc.isHQ ? "var(--color-accent)" : "#ffffff"} />
             </mesh>
             <Html distanceFactor={10}>
                 <div style={{
-                    color: loc.isHQ ? '#ffd700' : 'white',
-                    fontSize: '0.5rem',
+                    color: loc.isHQ ? 'var(--color-accent)' : 'white',
+                    fontFamily: 'var(--font-body)',
+                    fontSize: '9px',
+                    fontWeight: '700',
                     whiteSpace: 'nowrap',
-                    textShadow: '0 0 5px black',
-                    fontWeight: 'bold',
-                    transform: 'translate3d(10px, -10px, 0)'
+                    textShadow: '0 0 4px black',
+                    transform: 'translate3d(8px, -8px, 0)'
                 }}>
                     {loc.name}
                 </div>
@@ -67,7 +69,7 @@ const Earth = () => {
     const earthRef = useRef();
     useFrame((state, delta) => {
         if (earthRef.current) {
-            earthRef.current.rotation.y += delta * 0.1;
+            earthRef.current.rotation.y += delta * 0.08;
         }
     });
 
@@ -79,18 +81,18 @@ const Earth = () => {
             {/* The Globe */}
             <Sphere args={[2, 64, 64]}>
                 <meshPhongMaterial
-                    color="#001a33"
-                    emissive="#000d1a"
-                    specular="#111111"
-                    shininess={10}
+                    color="#050c14"
+                    emissive="#010305"
+                    specular="#222222"
+                    shininess={12}
                     transparent
-                    opacity={0.9}
+                    opacity={0.95}
                 />
             </Sphere>
 
-            {/* Map Wireframe Effect */}
+            {/* Map Wireframe Grid Shell */}
             <Sphere args={[2.01, 32, 32]}>
-                <meshBasicMaterial wireframe color="#004d99" transparent opacity={0.3} />
+                <meshBasicMaterial wireframe color="#0055a5" transparent opacity={0.25} />
             </Sphere>
 
             {locations.map((loc, i) => <LocationMarker key={i} loc={loc} />)}
@@ -99,52 +101,113 @@ const Earth = () => {
     );
 };
 
-import useMobile from '../hooks/useMobile';
-
 const GlobalReach = () => {
     const isMobile = useMobile();
 
     return (
-        <div style={{ paddingTop: '80px', minHeight: '100vh', background: 'var(--color-dark)', overflowY: 'auto', overflowX: 'hidden' }}>
-            <div style={{ position: 'relative', width: '100%', height: 'calc(100vh - 80px)', zIndex: 0 }}>
-                <Canvas camera={{ position: [0, 0, isMobile ? 8 : 5.5] }}>
-                    <ambientLight intensity={0.5} />
-                    <pointLight position={[10, 10, 10]} intensity={1} />
-                    <OrbitControls enableZoom={false} enablePan={false} autoRotate={false} minPolarAngle={Math.PI / 4} maxPolarAngle={Math.PI / 1.5} />
-                    <Earth />
+        <div style={{ paddingTop: '48px', minHeight: '100vh', background: 'var(--color-dark)', overflow: 'hidden' }}>
+            <div style={{ position: 'relative', width: '100%', height: 'calc(100vh - 48px)', zIndex: 0 }}>
+                
+                {/* Full-bleed R3F Canvas in Background */}
+                <Canvas camera={{ position: [0, 0, isMobile ? 8.5 : 5.2] }} dpr={[1, 2]}>
+                    <ambientLight intensity={0.6} />
+                    <pointLight position={[10, 10, 10]} intensity={1.8} />
+                    <OrbitControls
+                        enableZoom={false}
+                        enablePan={false}
+                        minPolarAngle={Math.PI / 4}
+                        maxPolarAngle={Math.PI / 1.5}
+                    />
+                    <Suspense fallback={null}>
+                        <Earth />
+                    </Suspense>
                 </Canvas>
 
+                {/* Floating Apple-Style Sales Sidebar Card */}
                 <div style={{
                     position: 'absolute',
-                    top: isMobile ? 'auto' : '20%',
-                    bottom: isMobile ? '10%' : 'auto',
+                    top: isMobile ? 'auto' : '15%',
+                    bottom: isMobile ? '5%' : 'auto',
                     left: isMobile ? '50%' : '5%',
                     transform: isMobile ? 'translateX(-50%)' : 'none',
-                    zIndex: 1,
+                    zIndex: 10,
                     pointerEvents: 'none',
-                    maxWidth: isMobile ? '90%' : '600px',
-                    width: isMobile ? '90%' : 'auto'
+                    maxWidth: isMobile ? '92%' : '440px',
+                    width: '100%'
                 }}>
                     <motion.div
-                        initial={{ opacity: 0, x: isMobile ? 0 : -50, y: isMobile ? 50 : 0 }}
+                        initial={{ opacity: 0, x: isMobile ? 0 : -30, y: isMobile ? 30 : 0 }}
                         animate={{ opacity: 1, x: 0, y: 0 }}
+                        transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
                         style={{
-                            background: 'rgba(10, 25, 47, 0.75)',
-                            padding: isMobile ? '1.5rem' : '2rem',
-                            backdropFilter: 'blur(5px)',
-                            borderRadius: '20px',
-                            textAlign: isMobile ? 'center' : 'left'
+                            background: 'rgba(29, 29, 31, 0.65)',
+                            backdropFilter: 'saturate(180%) blur(20px)',
+                            WebkitBackdropFilter: 'saturate(180%) blur(20px)',
+                            border: '1px solid rgba(255, 255, 255, 0.08)',
+                            padding: '35px',
+                            borderRadius: '28px',
+                            textAlign: isMobile ? 'center' : 'left',
+                            pointerEvents: 'auto',
+                            boxShadow: '0 25px 50px rgba(0,0,0,0.5)'
                         }}
                     >
-                        <h1 style={{ fontSize: isMobile ? '2rem' : '3.5rem', marginBottom: '1rem' }}>Manufacturing & <span style={{ color: 'var(--color-accent)' }}>Global Export</span></h1>
-                        <p style={{ fontSize: isMobile ? '1rem' : '1.2rem', color: 'var(--color-text-muted)', lineHeight: '1.6' }}>
-                            From Tuticorin to the World. Ramesh Salt is a trusted partner for international markets.
+                        <span style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-accent)' }}>Global Export</span>
+                        
+                        <h1 style={{
+                            fontSize: 'clamp(1.8rem, 3vw, 2.5rem)',
+                            lineHeight: '1.1',
+                            letterSpacing: '-0.03em',
+                            margin: '10px 0 15px',
+                            fontFamily: 'var(--font-heading)',
+                            fontWeight: '700',
+                            color: 'var(--color-text)'
+                        }}>
+                            Designed in India.<br />
+                            <span style={{ color: 'var(--color-text-muted)' }}>Shipped Worldwide.</span>
+                        </h1>
+                        
+                        <p style={{
+                            fontSize: '13px',
+                            color: 'var(--color-text-muted)',
+                            lineHeight: '1.6',
+                            marginBottom: '25px',
+                            letterSpacing: '-0.01em'
+                        }}>
+                            From Tuticorin solar fields to the deep cargo freights of VOC Port, Ramesh Salt operates a vetted logistics chain delivering premium packaging standards worldwide.
                         </p>
+
                         {!isMobile && (
-                            <ul style={{ marginTop: '2rem', color: 'var(--color-text)', listStyle: 'none' }}>
-                                <li style={{ marginBottom: '10px' }}>🌍 <strong>Export-Ready Packaging</strong>: 1kg, 25kg, 50kg, and Jumbo Bags.</li>
-                                <li style={{ marginBottom: '10px' }}>🚢 <strong>Logistics Excellence</strong>: Proximity to VOC Port (Tuticorin).</li>
-                                <li style={{ marginBottom: '10px' }}>📜 <strong>Certifications</strong>: FSSAI, ISO, and HALAL certified.</li>
+                            <ul style={{
+                                listStyle: 'none',
+                                padding: 0,
+                                margin: 0,
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '15px',
+                                borderTop: '1px solid var(--color-glass-border)',
+                                paddingTop: '20px'
+                            }}>
+                                <li style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '12px' }}>
+                                    <span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>🌍</span>
+                                    <div>
+                                        <strong style={{ color: 'var(--color-text)' }}>Export-Ready Packaging</strong>
+                                        <p style={{ color: 'var(--color-text-muted)', fontSize: '11px', marginTop: '2px' }}>Custom configurations: 1kg, 25kg, 50kg, and Jumbo ton-bags.</p>
+                                    </div>
+                                </li>
+                                <li style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '12px' }}>
+                                    <span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>🚢</span>
+                                    <div>
+                                        <strong style={{ color: 'var(--color-text)' }}>Logistics Proximity</strong>
+                                        <p style={{ color: 'var(--color-text-muted)', fontSize: '11px', marginTop: '2px' }}>Minutes away from Tuticorin VOC Deep seaport to guarantee vessel loading slots.</p>
+                                    </div>
+                                </li>
+                                <li style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '12px' }}>
+                                    <span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>🧂</span>
+                                    <div>
+                                        <strong style={{ color: 'var(--color-text)' }}>Diverse Grade Supply</strong>
+                                        <p style={{ color: 'var(--color-text-muted)', fontSize: '11px', marginTop: '2px' }}>Free-Flow, Powder, Celtic Sea, Pickling, and Aquaculture salts customized for global industrial processing.</p>
+                                    </div>
+                                </li>
                             </ul>
                         )}
                     </motion.div>

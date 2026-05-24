@@ -67,7 +67,7 @@ const CrystalMaterial = () => {
             temporalDistortion={0.1}
             ior={1.5}
             transmission={1}
-            background={'#0a192f'}
+            background={'#000000'}
             color="#e6f1ff"
             roughness={0.1}
             clearcoat={1}

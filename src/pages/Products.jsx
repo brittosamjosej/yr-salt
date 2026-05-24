@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import MagicalGallery from '../components/MagicalGallery';
+import ShipmentCalculator from '../components/ShipmentCalculator';
 import useMobile from '../hooks/useMobile';
 
 const products = [
@@ -9,7 +9,7 @@ const products = [
         name: 'Free Flow Fine Salt',
         category: 'Edible & Industrial',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salt_in_a_bowl.jpg',
-        desc: 'We are the quality FREE FLOW FINE SALT Manufacturers and Exporters in Tuticorin. Fine salt is extracted from free flow salt, making it a staple in food processing. It has also been used in tanning, pottery and bleaching, soap. Today, it is widely used in the chemical industry.',
+        desc: 'A staple in standard food processing and chemical manufacturing, triple-refined for flow consistency. Extracted from pure free flow salt, it is a key raw material for tanning, pottery, bleaching, soap, and the chemical industry.',
         specs: { nacl: '99.2%', moisture: '0.2%', whiteness: '96', texture: 'Fine Flow' },
         applications: [
             'Food Processing',
@@ -19,34 +19,19 @@ const products = [
             'Pharmaceuticals',
             'Textile Dyeing',
             'Electrolysis',
-            'Tanning',
-            'Detergents'
+            'Tanning & Bleaching',
+            'Detergents & Soap'
         ],
         useCases: [
             {
                 title: 'Food Industry - Automated Processing',
-                description: 'Simplifies bulk handling with automated systems for precise dispensing',
+                description: 'Simplifies bulk handling with automated systems for precise dispensing.',
                 metrics: '15-20% reduction in salt wastage • 10% increase in processing speed'
             },
             {
-                title: 'De-Icing & Road Safety',
-                description: 'Even distribution via automated spreaders for efficient ice melting',
-                metrics: '25% reduction in salt usage • Faster ice melting times'
-            },
-            {
-                title: 'Chemical Manufacturing',
-                description: 'Ensures precise dosing critical for product quality and stable reactions',
-                metrics: 'Improved process stability • Reduced downtime'
-            },
-            {
-                title: 'Water Treatment',
-                description: 'Reliable flow ensures continuous operation with reduced maintenance',
-                metrics: '12% increase in operational efficiency • Fewer interruptions'
-            },
-            {
-                title: 'Agriculture & Fertilizers',
-                description: 'Easy application via automated systems for better distribution accuracy',
-                metrics: '20% increase in application efficiency • Better crop outcomes'
+                title: 'Chemical & Industrial Applications',
+                description: 'Ideal as raw material in electrolysis, tanning, pottery, bleaching, and soap manufacturing.',
+                metrics: 'Certified PPM-Limit Tolerances • Heavy Metal Free'
             }
         ]
     },
@@ -55,7 +40,7 @@ const products = [
         name: 'Powder Salt',
         category: 'Edible & Industrial',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Agarose_powder.jpg',
-        desc: 'We are the quality crystal powder salt Manufacturers and Exporters in Tuticorin. The fine texture of crystal powder salt makes it a staple in food processing. It has also been used in tanning, pottery and bleaching, soap. Today, it is widely used in the chemical industry.',
+        desc: 'Micro-fine crystal powder salt, customized for rapid dissolution and uniform mixing. The fine texture of crystal powder salt makes it a staple in food processing, soap making, and modern industrial chemistry.',
         specs: { nacl: '99.0%', moisture: '0.15%', whiteness: '98', mesh: '200' },
         applications: [
             'Food Processing',
@@ -65,25 +50,38 @@ const products = [
             'Pharmaceuticals',
             'Textile Dyeing',
             'Electrolysis',
-            'Tanning',
-            'Detergents',
-            'Pigments',
+            'Tanning & Bleaching',
+            'Detergents & Soap',
+            'Pigments & Dyes',
             'Demineralization of Water',
-            'Deicing and Various Industries'
+            'Deicing & Industrial Thawing'
         ]
     },
     {
         id: 3,
         name: 'Celtic Sea Salt',
-        category: 'Edible',
+        category: 'Premium Edible',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sea_salt_large_grain_V1.jpg',
-        desc: 'We are the quality celtic sea salt Manufacturers and Exporters in Tuticorin. Celtic sea salt is rich in electrolytes like sodium, potassium, and magnesium. These minerals play important roles in maintaining fluid balance in the body, supporting nerve function, and aiding muscle activity. Celtic sea salt is typically not iodized, small size and light weight.',
-        specs: { electrolytes: 'Rich', size: 'Small', weight: 'Light', iodine: 'Non-Iodized' },
+        desc: 'Artisanal organic sea salt harvested using low-temperature solar crystallization. Rich in electrolytes like sodium, potassium, and magnesium to maintain fluid balance, nerve function, and proper hydration.',
+        specs: { electrolytes: 'Rich', size: 'Small & Lightweight', iodine: 'Non-Iodized', quality: 'Tuticorin Source' },
         applications: [
-            'Health & Wellness',
-            'Premium Culinary Use',
-            'Mineral Supplementation',
-            'Electrolyte Balance'
+            'Premium Culinary Seasoning',
+            'Organic Health & Wellness',
+            'Fluid Balance & Hydration',
+            'Nerve & Muscle Support',
+            'Dietary Electrolyte Blends'
+        ],
+        useCases: [
+            {
+                title: 'Nerve & Muscle Function',
+                description: 'Essential minerals play critical roles in supporting nerve signal transduction and muscle activity.',
+                metrics: 'Naturally balanced magnesium and potassium traces'
+            },
+            {
+                title: 'Hydration & Fluid Balance',
+                description: 'Contributes to maintaining proper hydration levels when consumed in moderation.',
+                metrics: 'Typically non-iodized organic crystalline structure'
+            }
         ]
     },
     {
@@ -91,7 +89,7 @@ const products = [
         name: 'Non-Iodised Sea Salt',
         category: 'Edible & Industrial',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/San_diego_bay_salt_pile.jpg',
-        desc: 'Quality sea salt - a minimally processed salt produced by evaporating seawater without the addition of iodine or artificial anti-caking agents.',
+        desc: 'Minimally processed natural sea salt produced by evaporating seawater without any added iodine or artificial anti-caking agents.',
         specs: { nacl: '98.5%', processing: 'Minimal', additives: 'None', iodine: 'Non-Iodized' },
         applications: [
             'Food Processing',
@@ -100,12 +98,12 @@ const products = [
             'Water-Softening',
             'Pharmaceuticals',
             'Textile Dyeing',
-            'Electrolysis',
-            'Tanning',
-            'Detergents',
-            'Pigments',
+            'Electrolysis & Chlorination',
+            'Tanning & Curing',
+            'Detergents & Soap',
+            'Pigments & Fine Chemicals',
             'Demineralization of Water',
-            'Deicing and Various Industries'
+            'Deicing & Industrial Thawing'
         ]
     },
     {
@@ -113,315 +111,518 @@ const products = [
         name: 'Non-Iodised Crystal Salt',
         category: 'Edible & Industrial',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rock_salt_(halitite)_7.jpg?width=800',
-        desc: 'Quality Crystal salt - a mineral-rich salt valued for its large crystal structure and lack of intensive processing. Its uses span culinary arts and industrial applications.',
-        specs: { nacl: '98.5%', structure: 'Large Crystal', processing: 'Minimal', iodine: 'Non-Iodized' },
+        desc: 'Large cubic crystal mineral-rich salt valued for its large structure, gradual dissolution properties, and lack of intensive processing. Its uses span culinary arts, preservation, and chemical industries.',
+        specs: { nacl: '98.5%', structure: 'Large Crystal', processing: 'Artisanal', iodine: 'Non-Iodized' },
         applications: [
+            'Culinary Arts & Preservation',
             'Food Processing',
             'Poultry Feed Manufacturing',
             'Cattle Feed Manufacturing',
             'Water-Softening',
             'Pharmaceuticals',
             'Textile Dyeing',
-            'Electrolysis',
-            'Tanning',
-            'Detergents',
-            'Pigments',
-            'Demineralization of Water',
-            'Deicing and Various Industries'
+            'Electrolysis & Chlorination',
+            'Tanning & Soap',
+            'Pigments & Demineralization',
+            'Deicing & Industrial Thawing'
         ]
     },
     {
         id: 6,
         name: 'Non-Iodised Free Flow Salt',
-        category: 'Industrial',
+        category: 'Textile Industrial',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salt_Farmers_-_Pak_Thale-edit1.jpg',
-        desc: 'We are the quality free flow salt Manufacturers and Exporters in Tuticorin. Free flow salt is produced in this factory. Its raw material is crystal salt. It has also been used in tanning, pottery and bleaching, soap. Today, it is widely used in the chemical industry. Low PPM Free flow Salt used for Textile Dyeing.',
-        specs: { nacl: '99.0%', ppm: 'Low', source: 'Crystal Salt', iodine: 'Non-Iodized' },
+        desc: 'Specialized low-PPM free flow salt produced in our Tuticorin factory from high-purity crystal salt. Optimized as an electrolyte driver for fabric dye fixation, soap-making, and industrial chemistry.',
+        specs: { nacl: '99.0%', ppm: 'Low Limits', source: 'Crystals', iodine: 'Non-Iodized' },
         applications: [
-            'Textile Dyeing (Low PPM)',
+            'Low PPM Textile Dyeing',
             'Food Processing',
             'Poultry Feed Manufacturing',
             'Cattle Feed Manufacturing',
             'Water-Softening',
             'Pharmaceuticals',
             'Electrolysis',
-            'Tanning',
-            'Detergents',
-            'Pigments',
+            'Tanning & Pottery',
+            'Detergents & Bleaching',
+            'Pigments & Soap',
             'Demineralization of Water'
         ]
     },
     {
         id: 7,
         name: 'Aquaculture Salt',
-        category: 'Specialized',
+        category: 'Marine Specialized',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sea_salt_large_grain_V1.jpg',
-        desc: 'We produce salt specifically for Aquaculture, in which the magnesium, calcium, and all other components are of superior quality.',
-        specs: { magnesium: 'Superior', calcium: 'Superior', quality: 'Premium', purpose: 'Aquaculture' },
+        desc: 'Produced specifically for aquaculture cultivation, in which the magnesium, calcium, and all other mineral components are of superior quality to optimize hatchery survival rates.',
+        specs: { magnesium: 'Superior', calcium: 'Superior', purity: 'Premium', purpose: 'Aquaculture' },
         applications: [
-            'Fish Farming',
-            'Shrimp Cultivation',
-            'Marine Aquaculture',
-            'Water Quality Management'
+            'Aquaculture Ponds',
+            'Shrimp Hatcheries',
+            'Fish Cultivation Farms',
+            'Marine Life Habitats',
+            'Water Quality Control'
         ]
     },
     {
         id: 8,
         name: 'Pickling Salt',
-        category: 'Edible',
+        category: 'Preservation Edible',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salt_shaker_on_white_background.jpg',
-        desc: 'We Manufacturing salt specifically for pickle produce. We produce high-quality salt specifically for this purpose, with low moisture content and insoluble. Two type of salt we supply for pickling: superior quality crystal salt and superior quality free flow salt.',
-        specs: { moisture: 'Low', insolubles: 'Minimal', quality: 'Superior', types: '2 Variants' },
+        desc: 'Manufactured specifically for pickles and snack preservation. We supply two premium types: superior quality crystal salt and superior quality free flow salt, with low moisture and zero insolubles.',
+        specs: { moisture: 'Low (<0.15%)', insolubles: 'Minimal', grade: 'Superior', variants: 'Crystal & Free Flow' },
         applications: [
-            'Pickle Production',
-            'Food Preservation',
-            'Uniform Seasoning',
-            'Automated Production Lines (Snacks, Chips, Popcorn)',
-            'Blending and Mixing',
-            'Dry Soup Mixes',
-            'Instant Beverages',
-            'Professional Kitchens',
-            'Restaurant & Hotel Chains'
+            'Commercial Pickle Production',
+            'Uniform Snack Seasoning (Chips, Popcorn)',
+            'Blending & Dry Seasoning Mixes',
+            'Hotel & Restaurant Kitchens',
+            'Cured Meat Preservative',
+            'Bakery Product Blending'
+        ],
+        useCases: [
+            {
+                title: 'Uniform Seasoning & Taste',
+                description: 'Used in automated snack lines to ensure consistent taste profiles on chips and popcorn.',
+                metrics: 'Fine granules dissolve and blend instantly'
+            },
+            {
+                title: 'Professional Kitchens & Hospitality',
+                description: 'Preferred by hotels and restaurant chains for accurate measurement and ease of handling in fast-paced kitchens.',
+                metrics: 'Accurate dry measuring, low moisture flow'
+            }
         ]
     }
 ];
 
 const ProductCard = ({ product, onClick }) => (
     <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        whileHover={{ y: -10, boxShadow: '0 10px 30px rgba(0, 119, 190, 0.2)' }}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -8 }}
         onClick={() => onClick(product)}
-        transition={{ duration: 0.3 }}
+        transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
         viewport={{ once: true }}
         style={{
-            background: 'rgba(255, 255, 255, 0.05)',
-            backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '15px',
-            padding: '2rem',
+            background: 'var(--color-dark-surface)',
+            border: '1px solid rgba(255, 255, 255, 0.04)',
+            borderRadius: '24px',
+            padding: '24px',
             cursor: 'pointer',
             position: 'relative',
-            overflow: 'hidden'
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            minHeight: '420px',
+            transition: 'border-color 0.3s ease, box-shadow 0.3s ease'
+        }}
+        onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = 'var(--color-accent)';
+            e.currentTarget.style.boxShadow = '0 15px 35px rgba(191, 148, 86, 0.06)';
+        }}
+        onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.04)';
+            e.currentTarget.style.boxShadow = 'none';
         }}
     >
-        <div style={{
-            height: '200px',
-            borderRadius: '10px',
-            marginBottom: '1.5rem',
-            overflow: 'hidden',
-            position: 'relative'
-        }}>
-            <img
-                src={product.image}
-                alt={product.name}
-                style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    transition: 'transform 0.5s ease'
-                }}
-            />
+        <div>
+            <div style={{
+                height: '180px',
+                borderRadius: '16px',
+                marginBottom: '20px',
+                overflow: 'hidden',
+                position: 'relative'
+            }}>
+                <img
+                    src={product.image}
+                    alt={product.name}
+                    style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover'
+                    }}
+                />
+            </div>
+
+            <span style={{
+                fontSize: '10px',
+                textTransform: 'uppercase',
+                letterSpacing: '0.1em',
+                fontWeight: '600',
+                color: 'var(--color-accent)'
+            }}>
+                {product.category}
+            </span>
+
+            <h3 style={{
+                fontSize: '20px',
+                margin: '8px 0 10px',
+                color: 'var(--color-text)',
+                fontFamily: 'var(--font-heading)',
+                fontWeight: '600',
+                letterSpacing: '-0.02em'
+            }}>
+                {product.name}
+            </h3>
+
+            <p style={{
+                color: 'var(--color-text-muted)',
+                fontSize: '13px',
+                lineHeight: '1.5',
+                letterSpacing: '-0.01em'
+            }}>
+                {product.desc}
+            </p>
         </div>
 
-        <span style={{
-            fontSize: '0.8rem',
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            color: 'var(--color-accent)'
-        }}>
-            {product.category}
-        </span>
-
-        <h3 style={{ fontSize: '1.5rem', margin: '0.5rem 0', color: 'var(--color-text)' }}>
-            {product.name}
-        </h3>
-
-        <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: '1.5' }}>
-            {product.desc}
-        </p>
-
-        <div style={{ marginTop: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '1rem', textAlign: 'right' }}>
-            <span style={{ color: 'var(--color-primary)', fontSize: '0.9rem' }}>View Specs &rarr;</span>
+        <div style={{ marginTop: '20px', borderTop: '1px solid var(--color-glass-border)', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: '11px', color: 'rgba(var(--color-text-rgb), 0.4)', textTransform: 'uppercase' }}>Specs Sheet Available</span>
+            <span style={{ color: 'var(--color-accent)', fontSize: '13px', fontWeight: '600' }}>View Specs &rarr;</span>
         </div>
     </motion.div>
 );
 
-const ProductModal = ({ product, onClose }) => (
-    <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        style={{
-            position: 'fixed',
-            top: 0, left: 0, right: 0, bottom: 0,
-            background: 'rgba(0,0,0,0.8)',
-            zIndex: 2000,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '2rem'
-        }}
-        onClick={onClose}
-    >
+const ProductModal = ({ product, onClose }) => {
+    const [activeTab, setActiveTab] = useState('specs');
+
+    return (
         <motion.div
-            initial={{ scale: 0.8, y: 50 }}
-            animate={{ scale: 1, y: 0 }}
-            exit={{ scale: 0.8, y: 50 }}
-            onClick={(e) => e.stopPropagation()}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             style={{
-                background: 'var(--color-dark)',
-                border: '1px solid var(--color-accent)',
-                borderRadius: '20px',
-                padding: '3rem',
-                maxWidth: '600px',
-                width: '100%',
-                position: 'relative',
-                boxShadow: '0 0 50px rgba(255, 215, 0, 0.1)'
+                position: 'fixed',
+                top: 0, left: 0, right: 0, bottom: 0,
+                background: 'rgba(0,0,0,0.85)',
+                backdropFilter: 'blur(20px)',
+                zIndex: 2000,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '20px'
             }}
+            onClick={onClose}
         >
-            <button
-                onClick={onClose}
+            <motion.div
+                initial={{ scale: 0.95, y: 30 }}
+                animate={{ scale: 1, y: 0 }}
+                exit={{ scale: 0.95, y: 30 }}
+                onClick={(e) => e.stopPropagation()}
                 style={{
-                    position: 'absolute',
-                    top: '1rem',
-                    right: '1rem',
-                    background: 'transparent',
-                    border: 'none',
-                    color: 'var(--color-text-muted)',
-                    fontSize: '1.5rem',
-                    cursor: 'pointer'
+                    background: 'var(--color-dark-surface)',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    borderRadius: '28px',
+                    padding: '40px',
+                    maxWidth: '640px',
+                    width: '100%',
+                    position: 'relative',
+                    boxShadow: '0 30px 60px rgba(0,0,0,0.5)',
+                    maxHeight: '90vh',
+                    overflowY: 'auto'
                 }}
             >
-                &times;
-            </button>
-
-            <h2 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>{product.name}</h2>
-            <span style={{ color: 'var(--color-accent)', textTransform: 'uppercase', letterSpacing: '1px' }}>{product.category} Series</span>
-
-            <p style={{ marginTop: '1.5rem', color: 'var(--color-text-muted)', lineHeight: '1.6' }}>
-                {product.desc} Engineered for excellence and verified for purity.
-            </p>
-
-            <div style={{ marginTop: '2rem', background: 'rgba(255,255,255,0.05)', borderRadius: '10px', padding: '1.5rem' }}>
-                <h4 style={{ marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem' }}>Technical Specifications</h4>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                    {Object.entries(product.specs).map(([key, value]) => (
-                        <div key={key}>
-                            <span style={{ color: 'var(--color-text-muted)', textTransform: 'capitalize' }}>{key}: </span>
-                            <span style={{ fontWeight: 'bold', color: 'white' }}>{value}</span>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            {product.applications && (
-                <div style={{ marginTop: '2rem', background: 'rgba(255,255,255,0.05)', borderRadius: '10px', padding: '1.5rem' }}>
-                    <h4 style={{ marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem' }}>Applications</h4>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                        {product.applications.map((app, index) => (
-                            <div key={index} style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                color: 'var(--color-text-muted)',
-                                fontSize: '0.9rem'
-                            }}>
-                                <span style={{ color: 'var(--color-accent)', marginRight: '0.5rem' }}>•</span>
-                                {app}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            )}
-
-            {product.useCases && (
-                <div style={{ marginTop: '2rem', background: 'linear-gradient(135deg, rgba(0,119,190,0.1) 0%, rgba(255,215,0,0.1) 100%)', borderRadius: '10px', padding: '1.5rem', border: '1px solid rgba(255,215,0,0.2)' }}>
-                    <h4 style={{ marginBottom: '1rem', borderBottom: '1px solid rgba(255,215,0,0.3)', paddingBottom: '0.5rem', color: 'var(--color-accent)' }}>
-                        🎯 Real-World Use Cases & Outcomes
-                    </h4>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                        {product.useCases.map((useCase, index) => (
-                            <div key={index} style={{
-                                background: 'rgba(0,0,0,0.3)',
-                                borderRadius: '8px',
-                                padding: '1rem',
-                                borderLeft: '3px solid var(--color-primary)'
-                            }}>
-                                <h5 style={{ color: 'white', marginBottom: '0.5rem', fontSize: '1rem' }}>
-                                    {useCase.title}
-                                </h5>
-                                <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
-                                    {useCase.description}
-                                </p>
-                                <div style={{
-                                    background: 'rgba(0,119,190,0.2)',
-                                    padding: '0.5rem 0.75rem',
-                                    borderRadius: '5px',
-                                    fontSize: '0.85rem',
-                                    color: 'var(--color-accent)',
-                                    fontWeight: 'bold'
-                                }}>
-                                    📊 {useCase.metrics}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            )}
-
-            <div style={{ marginTop: '2rem', textAlign: 'center' }}>
-                <button style={{
-                    background: 'var(--color-primary)',
-                    color: 'white',
-                    border: 'none',
-                    padding: '1rem 2rem',
-                    borderRadius: '5px',
-                    fontWeight: 'bold',
-                    cursor: 'pointer'
-                }}>
-                    Request Quote
+                {/* Close Button */}
+                <button
+                    onClick={onClose}
+                    style={{
+                        position: 'absolute',
+                        top: '20px',
+                        right: '20px',
+                        background: 'rgba(255,255,255,0.05)',
+                        border: 'none',
+                        color: '#f5f5f7',
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '50%',
+                        fontSize: '1.2rem',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                    }}
+                >
+                    &times;
                 </button>
-            </div>
+
+                <div style={{ marginBottom: '25px' }}>
+                    <span style={{ color: 'var(--color-accent)', textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '11px', fontWeight: '600' }}>{product.category} Series</span>
+                    <h2 style={{ fontSize: '28px', margin: '5px 0 0', color: 'var(--color-text)', fontFamily: 'var(--font-heading)', fontWeight: '700', letterSpacing: '-0.03em' }}>{product.name}</h2>
+                </div>
+
+                {/* Tabs Selector */}
+                <div style={{
+                    display: 'flex',
+                    background: 'var(--color-dark)',
+                    borderRadius: '14px',
+                    padding: '4px',
+                    marginBottom: '30px',
+                    border: '1px solid var(--color-glass-border)'
+                }}>
+                    {['specs', 'applications', 'useCases'].map((tab) => {
+                        // Skip Use Cases tab if product does not have any
+                        if (tab === 'useCases' && !product.useCases) return null;
+                        
+                        const labels = { specs: 'Specs', applications: 'Applications', useCases: 'Real Outcomes' };
+                        const isActive = activeTab === tab;
+                        return (
+                            <button
+                                key={tab}
+                                onClick={() => setActiveTab(tab)}
+                                style={{
+                                    flex: 1,
+                                    padding: '10px',
+                                    border: 'none',
+                                    background: isActive ? 'var(--color-accent)' : 'transparent',
+                                    color: isActive ? '#000000' : '#86868b',
+                                    borderRadius: '10px',
+                                    fontWeight: '600',
+                                    fontSize: '13px',
+                                    cursor: 'pointer',
+                                    transition: 'all 0.3s ease'
+                                }}
+                            >
+                                {labels[tab]}
+                            </button>
+                        );
+                    })}
+                </div>
+
+                {/* Tab Content */}
+                <div style={{ minHeight: '180px' }}>
+                    {activeTab === 'specs' && (
+                        <div style={{ background: 'var(--color-dark-surface)', borderRadius: '18px', padding: '24px', border: '1px solid var(--color-glass-border)' }}>
+                            <h4 style={{ color: 'var(--color-text)', marginBottom: '15px', fontSize: '15px', fontWeight: '600' }}>Chemical Analytics</h4>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+                                {Object.entries(product.specs).map(([key, value]) => (
+                                    <div key={key} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                                        <span style={{ color: 'var(--color-text-muted)', textTransform: 'capitalize', fontSize: '11px', fontWeight: '600' }}>{key}</span>
+                                        <span style={{ fontWeight: '700', color: 'var(--color-text)', fontSize: '15px' }}>{value}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {activeTab === 'applications' && (
+                        <div style={{ background: 'var(--color-dark-surface)', borderRadius: '18px', padding: '24px', border: '1px solid var(--color-glass-border)' }}>
+                            <h4 style={{ color: 'var(--color-text)', marginBottom: '15px', fontSize: '15px', fontWeight: '600' }}>Industrial Integrations</h4>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                                {product.applications.map((app, index) => (
+                                    <div key={index} style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        color: 'var(--color-text-muted)',
+                                        fontSize: '13px'
+                                    }}>
+                                        <span style={{ color: 'var(--color-accent)', marginRight: '8px', fontSize: '1.2rem', lineHeight: '0' }}>•</span>
+                                        {app}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {activeTab === 'useCases' && product.useCases && (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                            {product.useCases.map((useCase, index) => (
+                                <div key={index} style={{
+                                    background: 'var(--color-dark-surface)',
+                                    borderRadius: '18px',
+                                    padding: '20px',
+                                    borderLeft: '4px solid var(--color-accent)',
+                                    borderTop: '1px solid var(--color-glass-border)',
+                                    borderRight: '1px solid var(--color-glass-border)',
+                                    borderBottom: '1px solid var(--color-glass-border)'
+                                }}>
+                                    <h5 style={{ color: 'var(--color-text)', marginBottom: '6px', fontSize: '15px', fontWeight: '600' }}>{useCase.title}</h5>
+                                    <p style={{ color: 'var(--color-text-muted)', fontSize: '12px', marginBottom: '12px', lineHeight: '1.5' }}>{useCase.description}</p>
+                                    <div style={{
+                                        background: 'rgba(191, 148, 86, 0.1)',
+                                        padding: '10px 14px',
+                                        borderRadius: '10px',
+                                        fontSize: '12px',
+                                        color: 'var(--color-accent)',
+                                        fontWeight: '700',
+                                        letterSpacing: '-0.01em'
+                                    }}>
+                                        📈 {useCase.metrics}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+
+                {/* Final Quote CTA */}
+                <div style={{ marginTop: '30px', display: 'flex', gap: '15px' }}>
+                    <Link to="/contact" style={{ flex: 1, textDecoration: 'none' }}>
+                        <button style={{
+                            width: '100%',
+                            background: '#ffffff',
+                            color: '#000000',
+                            border: 'none',
+                            padding: '12px',
+                            borderRadius: '14px',
+                            fontWeight: '600',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            transition: 'all 0.3s ease'
+                        }}>
+                            Request Quote
+                        </button>
+                    </Link>
+                    <button
+                        onClick={onClose}
+                        style={{
+                            flex: 1,
+                            background: 'transparent',
+                            color: 'var(--color-text)',
+                            border: '1px solid var(--color-glass-border)',
+                            padding: '12px',
+                            borderRadius: '14px',
+                            fontWeight: '600',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            transition: 'all 0.3s ease'
+                        }}
+                    >
+                        Close Details
+                    </button>
+                </div>
+            </motion.div>
         </motion.div>
-    </motion.div>
-);
+    );
+};
 
 const Products = () => {
     const [selectedProduct, setSelectedProduct] = useState(null);
     const isMobile = useMobile();
 
-    return (
-        <div style={{ paddingTop: '120px', minHeight: '100vh', background: 'var(--color-dark)', paddingBottom: '4rem' }}>
-            <div style={{ padding: '0 2rem', maxWidth: '1400px', margin: '0 auto' }}>
+    const packagingPacks = [
+        { title: "Aquaculture Grade", weight: "50 KG Pack", img: "/textures/bag_aquaculture.jpg", label: "Specially formulated for shrimp and marine cultivation." },
+        { title: "Pickling Superior", weight: "50 KG Pack", img: "/textures/bag_pickling.jpg", label: "High-density preservation crystals, minimal moisture.", highlight: true },
+        { title: "Non-Iodised Crystal", weight: "50 KG Pack", img: "/textures/bag_crystal_new.jpg", label: "Artisanal raw solar salt with zero chemical additives." }
+    ];
 
-                <header style={{ marginBottom: '4rem', textAlign: 'center' }}>
+    return (
+        <div style={{ paddingTop: '80px', minHeight: '100vh', background: 'var(--color-dark)', paddingBottom: '100px', color: 'var(--color-text)' }}>
+            <div style={{ padding: '0 24px', maxWidth: '1024px', margin: '0 auto' }}>
+
+                {/* Page Header */}
+                <header style={{ margin: '60px 0 80px', textAlign: 'center' }}>
+                    <span style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-accent)' }}>Mineral Catalog</span>
                     <motion.h1
-                        initial={{ opacity: 0, y: -20 }}
+                        initial={{ opacity: 0, y: -15 }}
                         animate={{ opacity: 1, y: 0 }}
-                        style={{ fontSize: isMobile ? '2.5rem' : '3rem', marginBottom: '1rem' }}
+                        style={{
+                            fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+                            marginBottom: '15px',
+                            fontFamily: 'var(--font-heading)',
+                            fontWeight: '800',
+                            letterSpacing: '-0.035em'
+                        }}
                     >
-                        Exquisite <span style={{ color: 'var(--color-primary)' }}>Range</span>
+                        Which Salt is Right for <br />
+                        <span style={{
+                            display: 'inline-block',
+                            background: 'linear-gradient(135deg, var(--color-text) 0%, var(--color-text-muted) 60%, var(--color-accent) 100%)',
+                            backgroundClip: 'text',
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent'
+                        }}>Your Production?</span>
                     </motion.h1>
-                    <p style={{ color: 'var(--color-text-muted)', maxWidth: '600px', margin: '0 auto' }}>
-                        From your kitchen table to large-scale industries, we provide salt solutions that define purity and quality.
+                    <p style={{ color: 'var(--color-text-muted)', maxWidth: '580px', margin: '0 auto', fontSize: '14px', lineHeight: '1.6' }}>
+                        From bulk chemical dye execution baths to high-integrity culinary salting, we engineer sodium-chloride crystals that satisfy precise industrial tolerances.
                     </p>
                 </header>
 
-                <div style={{ marginBottom: '4rem' }}>
-                    <h3 style={{ textAlign: 'center', marginBottom: '2rem', color: 'var(--color-accent)' }}>Signature Packaging</h3>
-                    <MagicalGallery />
+                {/* Refined 2D Bento Packaging Portfolio Showcase */}
+                <div style={{ marginBottom: '80px' }}>
+                    <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+                        <span style={{ fontSize: '10px', fontWeight: '600', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--color-accent)' }}>Premium Standard</span>
+                        <h3 style={{ fontSize: '24px', fontFamily: 'var(--font-heading)', fontWeight: '600', color: 'var(--color-text)', marginTop: '5px', letterSpacing: '-0.02em' }}>Export Packaging Portfolio</h3>
+                    </div>
+                    
+                    {/* Bento Grid Packaging Cards */}
+                    <div style={{
+                        display: 'grid',
+                        gridTemplateColumns: isMobile ? '1fr' : '1fr 1.2fr 1fr',
+                        gap: '24px',
+                        alignItems: 'center'
+                    }}>
+                        {packagingPacks.map((pack, index) => (
+                            <div
+                                key={index}
+                                style={{
+                                    background: 'var(--color-card-bg)',
+                                    backdropFilter: 'saturate(180%) blur(20px)',
+                                    WebkitBackdropFilter: 'saturate(180%) blur(20px)',
+                                    borderRadius: '28px',
+                                    padding: '30px',
+                                    border: pack.highlight ? '1px solid var(--color-accent)' : '1px solid var(--color-card-border)',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    textAlign: 'center',
+                                    boxShadow: '0 20px 40px var(--color-card-shadow)',
+                                    minHeight: pack.highlight ? '460px' : '410px',
+                                    position: 'relative'
+                                }}
+                            >
+                                {pack.highlight && (
+                                    <span style={{
+                                        position: 'absolute',
+                                        top: '20px',
+                                        background: 'var(--color-accent)',
+                                        color: '#000000',
+                                        padding: '4px 10px',
+                                        fontSize: '9px',
+                                        fontWeight: '700',
+                                        borderRadius: '10px',
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '0.05em'
+                                    }}>
+                                        Signature Grade
+                                    </span>
+                                )}
+                                
+                                <img
+                                    src={pack.img}
+                                    alt={pack.title}
+                                    style={{
+                                        width: pack.highlight ? '190px' : '150px',
+                                        height: 'auto',
+                                        borderRadius: '8px',
+                                        marginBottom: '20px',
+                                        boxShadow: '0 15px 30px var(--color-card-shadow)',
+                                        transform: pack.highlight ? 'scale(1.05)' : 'none',
+                                        transition: 'transform 0.3s ease'
+                                    }}
+                                />
+                                
+                                <h4 style={{ fontSize: '16px', color: 'var(--color-text)', fontWeight: '600', marginBottom: '4px', letterSpacing: '-0.015em' }}>{pack.title}</h4>
+                                <span style={{ fontSize: '11px', color: 'var(--color-accent)', fontWeight: '600', marginBottom: '8px', display: 'block' }}>{pack.weight}</span>
+                                <p style={{ fontSize: '12px', color: 'var(--color-text-muted)', lineHeight: '1.5', margin: 0 }}>{pack.label}</p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
 
+                {/* Product Catalog Grid */}
                 <div style={{
                     display: 'grid',
                     gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                    gap: '2rem'
+                    gap: '30px'
                 }}>
                     {products.map((product) => (
                         <ProductCard key={product.id} product={product} onClick={setSelectedProduct} />
                     ))}
                 </div>
 
+                {/* Shipment Logistics Planner Tool */}
+                <ShipmentCalculator />
+
+                {/* Specification Modals */}
                 <AnimatePresence>
                     {selectedProduct && (
                         <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />

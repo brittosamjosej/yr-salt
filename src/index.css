@@ -16,6 +16,7 @@ body {
   color: var(--color-text);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -26,27 +27,54 @@ h5,
 h6 {
   font-family: var(--font-heading);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  letter-spacing: -0.03em;
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  transition: color var(--transition-speed) ease;
+  transition: all var(--transition-speed) var(--ease-out);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Premium Selection Colors */
+::selection {
+  background: rgba(191, 148, 86, 0.25);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: rgba(191, 148, 86, 0.25);
+  color: #ffffff;
 }
 
 /* Scrollbar Styling */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-dark);
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
-  border-radius: 4px;
+  background: #2d2d30;
+  border-radius: 3px;
+  transition: background var(--transition-speed);
 }
 
 ::-webkit-scrollbar-thumb:hover {

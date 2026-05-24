@@ -1,26 +1,27 @@
 import { useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Sky, Environment, BakeShadows, SoftShadows, ContactShadows } from '@react-three/drei';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls, Environment, ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
+import useMobile from '../../hooks/useMobile';
 
 function SaltMound({ position, scale = 1 }) {
     return (
         <group position={position} scale={scale}>
-            {/* The Salt Pile */}
+            {/* The Salt Pile - Glowing Pearlescent under twilight lights */}
             <mesh castShadow receiveShadow position={[0, 0.6, 0]}>
                 <coneGeometry args={[1.2, 1.2, 64]} />
                 <meshStandardMaterial
                     color="#ffffff"
-                    roughness={0.2} // Sparkling
-                    metalness={0.1}
-                    emissive="#ffffff"
-                    emissiveIntensity={0.1}
+                    roughness={0.1} 
+                    metalness={0.2}
+                    emissive="var(--color-accent)"
+                    emissiveIntensity={0.25}
                 />
             </mesh>
             {/* Base Spread / skirt */}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} receiveShadow>
                 <circleGeometry args={[1.5, 64]} />
-                <meshStandardMaterial color="#eeeeee" roughness={0.9} />
+                <meshStandardMaterial color="#333336" roughness={0.9} />
             </mesh>
         </group>
     );
@@ -29,78 +30,84 @@ function SaltMound({ position, scale = 1 }) {
 function BrinePool({ position, size = [5, 8] }) {
     return (
         <group position={position}>
-            {/* Water Surface */}
+            {/* Water Surface - Reflective deep twilight brine */}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.1, 0]}>
                 <planeGeometry args={size} />
                 <meshStandardMaterial
-                    color="#aaeeff" // Light azure for brine
-                    roughness={0.0}
-                    metalness={0.1}
+                    color="#004e7c" 
+                    roughness={0.05}
+                    metalness={0.8}
                     transparent
-                    opacity={0.8}
+                    opacity={0.7}
                 />
             </mesh>
 
-            {/* Earth Bunds (Borders) */}
+            {/* Earth Bunds (Space charcoal borders to match dark aesthetic) */}
             <mesh position={[0, 0.15, -size[1] / 2]} castShadow receiveShadow>
                 <boxGeometry args={[size[0] + 0.4, 0.3, 0.4]} />
-                <meshStandardMaterial color="#8B4513" roughness={1} />
+                <meshStandardMaterial color="#222225" roughness={0.9} />
             </mesh>
             <mesh position={[0, 0.15, size[1] / 2]} castShadow receiveShadow>
                 <boxGeometry args={[size[0] + 0.4, 0.3, 0.4]} />
-                <meshStandardMaterial color="#8B4513" roughness={1} />
+                <meshStandardMaterial color="#222225" roughness={0.9} />
             </mesh>
             <mesh position={[-size[0] / 2, 0.15, 0]} castShadow receiveShadow>
                 <boxGeometry args={[0.4, 0.3, size[1]]} />
-                <meshStandardMaterial color="#8B4513" roughness={1} />
+                <meshStandardMaterial color="#222225" roughness={0.9} />
             </mesh>
             <mesh position={[size[0] / 2, 0.15, 0]} castShadow receiveShadow>
                 <boxGeometry args={[0.4, 0.3, size[1]]} />
-                <meshStandardMaterial color="#8B4513" roughness={1} />
+                <meshStandardMaterial color="#222225" roughness={0.9} />
             </mesh>
         </group>
     );
 }
 
-import useMobile from '../../hooks/useMobile';
-
 export const SaltPanScene = () => {
     const isMobile = useMobile();
     return (
-        <div style={{ height: '600px', width: '100%', position: 'relative', background: 'radial-gradient(circle at top, #87CEEB 0%, #E0F7FA 100%)' }}>
+        <div style={{
+            height: '600px',
+            width: '100%',
+            position: 'relative',
+            background: 'radial-gradient(circle at center, #0c0f14 0%, #000000 100%)'
+        }}>
             <Canvas shadows camera={{ position: [12, 8, 12], fov: 40 }}>
-                <fog attach="fog" args={['#E0F7FA', 15, 50]} />
+                {/* Midnight Twilight Fog */}
+                <fog attach="fog" args={['#000000', 10, 45]} />
 
-                {/* Sun Lighting */}
-                <ambientLight intensity={0.4} />
+                {/* Twilight Ambient and Golden Rays */}
+                <ambientLight intensity={0.2} />
                 <directionalLight
                     position={[20, 30, 10]}
-                    intensity={2}
+                    intensity={1.5}
+                    color="#bf9456" // Golden twilight ray
                     castShadow
                     shadow-bias={-0.0001}
                 />
+                <pointLight position={[-15, 5, -15]} intensity={0.5} color="#005588" />
 
-                {/* Ground Terrain */}
+                {/* Ground Terrain - Dark Charcoal Silt */}
                 <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
                     <planeGeometry args={[100, 100]} />
-                    <meshStandardMaterial color="#C2B280" roughness={1} /> {/* Sand color */}
+                    <meshStandardMaterial color="#141416" roughness={0.95} />
                 </mesh>
 
-                {/* Salt Mounds (Heaps) - Strategic placement */}
+                {/* Salt Mounds */}
                 <SaltMound position={[2, 0, 2]} scale={1.8} />
                 <SaltMound position={[-3, 0, 4]} scale={1.5} />
                 <SaltMound position={[-1, 0, -3]} scale={1.2} />
 
-                {/* Brine Pools (Rectangular Ponds) */}
+                {/* Brine Pools */}
                 <BrinePool position={[8, 0, -2]} size={[4, 6]} />
                 <BrinePool position={[-8, 0, -2]} size={[4, 6]} />
                 <BrinePool position={[0, 0, -8]} size={[6, 4]} />
 
                 {!isMobile && (
-                    <ContactShadows resolution={512} scale={50} blur={2} opacity={0.5} far={10} color="#000000" />
+                    <ContactShadows resolution={512} scale={50} blur={2} opacity={0.4} far={10} color="#000000" />
                 )}
 
-                <Environment preset="park" /> {/* Natural outdoor lighting */}
+                <Environment preset="night" />
                 <OrbitControls
                     enableZoom={false}
                     maxPolarAngle={Math.PI / 2.1}
@@ -109,26 +116,47 @@ export const SaltPanScene = () => {
                 />
             </Canvas>
 
-            {/* HUD Label */}
+            {/* Apple-style Frosted Glass Telemetry HUD Card */}
             <div style={{
                 position: 'absolute',
-                bottom: '20px',
-                left: '20px',
-                background: 'rgba(255,255,255,0.95)',
-                padding: '1.2rem',
-                borderRadius: '12px',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
-                borderLeft: '4px solid var(--color-primary)',
-                maxWidth: '300px'
+                bottom: '24px',
+                left: '24px',
+                background: 'rgba(29, 29, 31, 0.72)',
+                backdropFilter: 'saturate(180%) blur(20px)',
+                WebkitBackdropFilter: 'saturate(180%) blur(20px)',
+                padding: '24px',
+                borderRadius: '24px',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                boxShadow: '0 15px 35px rgba(0,0,0,0.5)',
+                maxWidth: '280px',
+                zIndex: 10
             }}>
-                <h3 style={{ margin: '0 0 5px', color: '#1a1a1a', fontSize: '1.2rem', fontFamily: 'Montserrat' }}>Digital Twin: Field 4</h3>
-                <div style={{ display: 'flex', gap: '10px', fontSize: '0.8rem', color: '#666' }}>
-                    <span>☀️ 32°C</span>
+                <h3 style={{ margin: '0 0 6px', color: '#ffffff', fontSize: '15px', fontFamily: 'var(--font-heading)', fontWeight: '600', letterSpacing: '-0.015em' }}>
+                    Digital Twin: Field 4
+                </h3>
+                <div style={{ display: 'flex', gap: '12px', fontSize: '12px', color: 'var(--color-text-muted)', marginBottom: '12px' }}>
+                    <span>🌙 28°C</span>
                     <span>💧 24° Be</span>
-                    <span>💨 12 km/h</span>
+                    <span>💨 8 km/h</span>
                 </div>
-                <div style={{ marginTop: '10px', fontSize: '0.75rem', color: '#2ecc71', fontWeight: 'bold' }}>
-                    ● LIVE HARVESTING
+                <div style={{
+                    fontSize: '11px',
+                    color: '#2ecc71',
+                    fontWeight: '700',
+                    letterSpacing: '0.05em',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                }}>
+                    <span style={{
+                        display: 'block',
+                        width: '8px',
+                        height: '8px',
+                        background: '#2ecc71',
+                        borderRadius: '50%',
+                        boxShadow: '0 0 8px #2ecc71'
+                    }} />
+                    LIVE HARVESTING ACTIVATED
                 </div>
             </div>
         </div>
