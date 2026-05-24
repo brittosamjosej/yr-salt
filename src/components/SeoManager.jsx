@@ -5,29 +5,29 @@ const baseUrl = 'https://www.rameshsalt.com';
 
 const routeSeo = {
   '/': {
-    title: 'Ramesh Salt | Premium Salt Manufacturer & Exporter',
+    title: 'Ramesh Salt | Premium Salt Manufacturer & Exporter from Tuticorin',
     description:
-      'Ramesh Salt is a premium manufacturer and exporter from Tuticorin, India, serving food and industrial markets worldwide.',
+      'Ramesh Salt is a leading industrial and edible salt manufacturer from Tuticorin, India. Serving global chemical, B2B food, and wellness sectors with 99.2% pure solar-evaporated crystals.',
   },
   '/products': {
-    title: 'Salt Products | Ramesh Salt',
+    title: 'Industrial & Edible Salt Catalog | Ramesh Salt Tuticorin',
     description:
-      'Explore premium edible and industrial salt products including free flow fine salt, crystal salt, aquaculture salt, and pickling salt.',
+      'Browse our premium salt collection: Free Flow Fine Salt, Pickling Crystal Salt, Aquaculture Mineral Salt, Celtic Sea Salt, and high-flow table varieties engineered for global B2B standards.',
   },
   '/global-reach': {
-    title: 'Global Export Network | Ramesh Salt',
+    title: 'Worldwide Export Logistics & Seaport Dispatch | Ramesh Salt',
     description:
-      'From Tuticorin port to global markets, Ramesh Salt delivers export-ready packaging and reliable logistics for international buyers.',
+      'Ramesh Salt operates a fast-loading container logistics hub next to the deepwater V.O.C Port in Tuticorin, ensuring swift export shipping slots to UAE, USA, Europe, and Asia.',
   },
   '/about': {
-    title: 'About Ramesh Salt | Manufacturing Legacy',
+    title: 'Sixty Years of Salt Refining Heritage | Ramesh Salt Tuticorin',
     description:
-      'Learn about the Ramesh Salt legacy, quality process, production standards, and commitment to global salt excellence.',
+      'Discover the manufacturing legacy of Ramesh Salt. Learn about our traditional solar pan crystallization fields, modern automated fluid-bed refining, and vacuum ICP specs testing.',
   },
   '/contact': {
-    title: 'Contact Ramesh Salt | WhatsApp & Email',
+    title: 'Get a Bulk Quotation & Sales Enquiry | Ramesh Salt',
     description:
-      'Get in touch with Ramesh Salt for orders and enquiries via WhatsApp, Gmail, or contact form.',
+      'Contact the Ramesh Salt trade desk in Tuticorin. Request custom B2B quotes, container load estimations, physical samples, or reach our sales team directly via WhatsApp and Email.',
   },
 };
 

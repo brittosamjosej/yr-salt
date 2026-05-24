@@ -503,8 +503,37 @@ const Products = () => {
         { title: "Non-Iodised Crystal", weight: "50 KG Pack", img: "/textures/bag_crystal_new.jpg", label: "Artisanal raw solar salt with zero chemical additives." }
     ];
 
+    const schemaData = {
+        "@context": "https://schema.org",
+        "@graph": products.map(p => ({
+            "@type": "Product",
+            "name": p.name,
+            "description": p.desc,
+            "image": p.image,
+            "category": p.category,
+            "brand": {
+                "@type": "Brand",
+                "name": "Ramesh Salt"
+            },
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "INR",
+                "lowPrice": "0",
+                "offerCount": "1",
+                "availability": "https://schema.org/InStock",
+                "seller": {
+                    "@type": "Organization",
+                    "name": "Ramesh Salt"
+                }
+            }
+        }))
+    };
+
     return (
         <div style={{ paddingTop: '80px', minHeight: '100vh', background: 'var(--color-dark)', paddingBottom: '100px', color: 'var(--color-text)' }}>
+            <script type="application/ld+json">
+                {JSON.stringify(schemaData)}
+            </script>
             <div style={{ padding: '0 24px', maxWidth: '1024px', margin: '0 auto' }}>
 
                 {/* Page Header */}
