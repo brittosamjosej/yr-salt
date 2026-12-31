@@ -73,6 +73,7 @@ const organization = {
     addressCountry: company.country,
   },
   hasMap: company.mapUrl,
+  sameAs: company.profiles,
   areaServed: 'Worldwide',
   knowsAbout: products.map((p) => p.name),
   contactPoint: {

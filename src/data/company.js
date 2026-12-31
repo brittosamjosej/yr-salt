@@ -14,6 +14,7 @@ export const company = {
   region: 'Tamil Nadu',
   postalCode: '628005',
   country: 'IN',
+  profiles: ['https://www.indiamart.com/ramesh-salt/'],
   mapUrl: 'https://maps.app.goo.gl/ZDdXmYCmCGZqhjKPA',
 };
 
