@@ -56,23 +56,6 @@ const Contact = () => {
     const gmailAddress = 'rameshsalttrader@gmail.com';
     const whatsappNumber = '919500117144';
 
-    const schemaData = {
-        "@context": "https://schema.org",
-        "@type": "ContactPage",
-        "@id": "https://www.rameshsalt.com/contact",
-        "url": "https://www.rameshsalt.com/contact",
-        "name": "Contact Ramesh Salt | Trade Desk & Bulk Request Quotes",
-        "description": "Reach the trade and sales desk of Ramesh Salt in Tuticorin for container shipment details, packaging samples, and bulk contract pricing.",
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+91-9500117144",
-            "contactType": "sales",
-            "email": "rameshsalttrader@gmail.com",
-            "areaServed": "Worldwide",
-            "availableLanguage": ["English"]
-        }
-    };
-
     const trackEvent = (eventName, params = {}) => {
         if (window.gtag) {
             window.gtag('event', eventName, params);
@@ -109,9 +92,6 @@ const Contact = () => {
 
     return (
         <div style={{ paddingTop: '80px', minHeight: '100vh', background: 'var(--color-dark)', paddingBottom: '100px', color: 'var(--color-text)' }}>
-            <script type="application/ld+json">
-                {JSON.stringify(schemaData)}
-            </script>
             <div style={{
                 maxWidth: '1024px',
                 margin: '0 auto',

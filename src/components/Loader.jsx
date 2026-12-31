@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 const Loader = ({ progress = 0 }) => {
     return (
         <motion.div
+            data-loader
+            aria-hidden="true"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
@@ -40,7 +42,7 @@ const Loader = ({ progress = 0 }) => {
                 </div>
             </div>
 
-            <h2 style={{
+            <div style={{
                 fontFamily: 'Montserrat',
                 fontSize: '1.5rem',
                 letterSpacing: '5px',
@@ -48,7 +50,7 @@ const Loader = ({ progress = 0 }) => {
                 marginBottom: '1rem'
             }}>
                 RAMESH SALT
-            </h2>
+            </div>
 
             <div style={{
                 width: '200px',

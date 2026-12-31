@@ -6,6 +6,7 @@ import useMobile from '../hooks/useMobile';
 const Home = () => {
     const isMobile = useMobile();
     const [activeVideo, setActiveVideo] = useState('video1');
+    const [video2Requested, setVideo2Requested] = useState(false); // 20 MB file: load only when asked for
     const [activeAboutTab, setActiveAboutTab] = useState('heritage');
 
     // Track CTA clicks for GA
@@ -74,12 +75,14 @@ const Home = () => {
                     <source src="/textures/video1.mp4" type="video/mp4" />
                 </motion.video>
 
+                {video2Requested && (
                 <motion.video
                     key="video2"
                     autoPlay
                     loop
                     muted
                     playsInline
+                    initial={{ opacity: 0 }}
                     animate={{ opacity: activeVideo === 'video2' ? 0.38 : 0 }}
                     transition={{ duration: 1.5, ease: "easeInOut" }}
                     style={{
@@ -95,6 +98,7 @@ const Home = () => {
                 >
                     <source src="/textures/video2.mp4" type="video/mp4" />
                 </motion.video>
+                )}
 
                 {/* Dark Vignette Overlay (Sinks video edges to pure black/light-gray for seamless scroll blending) */}
                 <div style={{
@@ -144,7 +148,7 @@ const Home = () => {
                             marginBottom: '16px'
                         }}
                     >
-                        Purity Elevated to Art
+                        Salt Manufacturer in Thoothukudi (Tuticorin)
                     </motion.div>
 
                     <motion.h1
@@ -184,7 +188,7 @@ const Home = () => {
                             letterSpacing: '-0.015em'
                         }}
                     >
-                        Ramesh Salt engineered solar-evaporated minerals deliver industry-leading 99.2% purity, refined along the Tuticorin coast for global culinary and industrial sectors.
+                        Ramesh Salt is a salt manufacturer and exporter in Thoothukudi (Tuticorin), Tamil Nadu, supplying solar-evaporated edible, industrial, pickling and aquaculture salt in bulk.
                     </motion.p>
 
                     {/* Premium CTAs */}
@@ -282,7 +286,7 @@ const Home = () => {
                         Ambient I
                     </button>
                     <button
-                        onClick={() => setActiveVideo('video2')}
+                        onClick={() => { setVideo2Requested(true); setActiveVideo('video2'); }}
                         style={{
                             padding: '6px 12px',
                             background: activeVideo === 'video2' ? 'rgba(255, 255, 255, 0.12)' : 'transparent',

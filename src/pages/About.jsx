@@ -68,44 +68,8 @@ const Section = ({ title, children, align = 'left', image }) => {
 const About = () => {
     const isMobile = useMobile();
 
-    const schemaData = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "AboutPage",
-                "@id": "https://www.rameshsalt.com/about",
-                "url": "https://www.rameshsalt.com/about",
-                "name": "About Ramesh Salt | Manufacturing Legacy & Protocols",
-                "description": "Learn about the sixty years of salt crystallization history and industrial supply legacy of Ramesh Salt in Tuticorin, India.",
-                "mainEntity": {
-                    "@type": "LocalBusiness",
-                    "name": "Ramesh Salt Factory",
-                    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Salt_Pans_of_Tuticorin_2.jpg",
-                    "telephone": "+91-9500117144",
-                    "email": "rameshsalttrader@gmail.com",
-                    "address": {
-                        "@type": "PostalAddress",
-                        "streetAddress": "A25, Sami Nager, Mullakadu",
-                        "addressLocality": "Thoothukudi",
-                        "addressRegion": "Tamil Nadu",
-                        "postalCode": "628005",
-                        "addressCountry": "IN"
-                    },
-                    "geo": {
-                        "@type": "GeoCoordinates",
-                        "latitude": 8.7642,
-                        "longitude": 78.1348
-                    }
-                }
-            }
-        ]
-    };
-
     return (
         <div style={{ paddingTop: '80px', minHeight: '100vh', background: 'var(--color-dark)', color: 'var(--color-text)' }}>
-            <script type="application/ld+json">
-                {JSON.stringify(schemaData)}
-            </script>
 
             {/* Page Header */}
             <div style={{ textAlign: 'center', padding: '60px 24px 40px' }}>

@@ -35,11 +35,12 @@ const Footer = () => {
                     <div>
                         <h4 style={{ color: 'var(--color-text)', fontSize: '11px', fontWeight: '600', marginBottom: '10px', letterSpacing: '-0.01em' }}>Explore Products</h4>
                         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                            <li><Link to="/products" style={{ color: 'inherit', textDecoration: 'none' }}>Free Flow Fine Salt</Link></li>
-                            <li><Link to="/products" style={{ color: 'inherit', textDecoration: 'none' }}>Celtic Sea Salt</Link></li>
-                            <li><Link to="/products" style={{ color: 'inherit', textDecoration: 'none' }}>Powder Salt</Link></li>
-                            <li><Link to="/products" style={{ color: 'inherit', textDecoration: 'none' }}>Industrial Coarse Salt</Link></li>
-                            <li><Link to="/products" style={{ color: 'inherit', textDecoration: 'none' }}>Aquaculture & Pickling Salt</Link></li>
+                            <li><Link to="/products/free-flow-fine-salt" style={{ color: 'inherit', textDecoration: 'none' }}>Free Flow Fine Salt</Link></li>
+                            <li><Link to="/products/celtic-sea-salt" style={{ color: 'inherit', textDecoration: 'none' }}>Celtic Sea Salt</Link></li>
+                            <li><Link to="/products/powder-salt" style={{ color: 'inherit', textDecoration: 'none' }}>Powder Salt</Link></li>
+                            <li><Link to="/products/non-iodised-crystal-salt" style={{ color: 'inherit', textDecoration: 'none' }}>Non-Iodised Crystal Salt</Link></li>
+                            <li><Link to="/products/aquaculture-salt" style={{ color: 'inherit', textDecoration: 'none' }}>Aquaculture Salt</Link></li>
+                            <li><Link to="/products/pickling-salt" style={{ color: 'inherit', textDecoration: 'none' }}>Pickling Salt</Link></li>
                         </ul>
                     </div>
 
@@ -88,7 +89,7 @@ const Footer = () => {
                     </div>
 
                     <div style={{ display: 'flex', gap: '15px' }}>
-                        <span>Tuticorin, Tamil Nadu, India</span>
+                        <Link to="/salt-manufacturer-thoothukudi" style={{ color: 'inherit' }}>Salt manufacturer in Thoothukudi (Tuticorin), Tamil Nadu, India</Link>
                     </div>
                 </div>
             </div>

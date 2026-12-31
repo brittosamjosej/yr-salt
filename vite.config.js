@@ -2,17 +2,18 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   build: {
+    copyPublicDir: !isSsrBuild,
     rollupOptions: {
       output: {
         manualChunks(id) {
           if (!id.includes('node_modules')) return;
 
-          if (id.includes('three') || id.includes('@react-three')) {
-            return 'three-vendor';
-          }
+          // Only the lazy-loaded Global Reach page uses three.js. Naming its chunk
+          // made every page download it, so leave it to Rollup.
+          if (id.includes('three')) return;
 
           if (id.includes('framer-motion')) {
             return 'motion-vendor';
@@ -25,4 +26,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

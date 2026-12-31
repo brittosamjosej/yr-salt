@@ -23,9 +23,13 @@ const Navbar = () => {
         };
     }, []);
 
-    const [theme, setTheme] = useState(() => {
-        return localStorage.getItem('theme') || 'dark';
-    });
+    // Starts dark to match the pre-rendered HTML, then applies the saved choice.
+    const [theme, setTheme] = useState('dark');
+
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        if (localStorage.getItem('theme') === 'light') setTheme('light');
+    }, []);
 
     useEffect(() => {
         const root = document.documentElement;
@@ -36,11 +40,12 @@ const Navbar = () => {
             root.classList.remove('light-theme');
             document.body.classList.remove('light-theme');
         }
-        localStorage.setItem('theme', theme);
     }, [theme]);
 
     const toggleTheme = () => {
-        setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+        const next = theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        setTheme(next);
     };
 
     // Close mobile menu on route change
