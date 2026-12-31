@@ -4,7 +4,7 @@ import { company, fullAddress } from './company.js';
 export const thoothukudiFaqs = [
   {
     q: 'Which company manufactures salt in Thoothukudi?',
-    a: `Ramesh Salt is a salt manufacturer and exporter based in Mullakadu, Thoothukudi (Tuticorin), Tamil Nadu. It supplies edible, industrial, pickling and aquaculture salt in bulk.`,
+    a: `Ramesh Salt is a salt manufacturer and exporter based in Mullakadu, Thoothukudi (Tuticorin), Tamil Nadu, established in ${company.founded}. It supplies edible, industrial, pickling and aquaculture salt in bulk.`,
   },
   {
     q: 'What types of salt does Ramesh Salt supply?',

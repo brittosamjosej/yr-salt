@@ -67,6 +67,7 @@ await writeFile(
 
 > ${company.name} is a salt manufacturer and exporter in Thoothukudi (Tuticorin), Tamil Nadu, India. It supplies edible, industrial, pickling and aquaculture salt in bulk.
 
+- Established: ${company.founded}
 - Address: ${fullAddress}
 - Phone and WhatsApp: ${company.phoneDisplay}
 - Email: ${company.email}

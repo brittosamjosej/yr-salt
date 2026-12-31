@@ -4,6 +4,7 @@ export const SITE_URL = 'https://www.rameshsalt.com';
 
 export const company = {
   name: 'Ramesh Salt',
+  founded: '1998',
   phone: '+91-9500117144',
   phoneDisplay: '+91 95001 17144',
   whatsapp: '919500117144',

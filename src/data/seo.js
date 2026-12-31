@@ -58,6 +58,7 @@ const organization = {
   name: company.name,
   description:
     'Salt manufacturer and exporter in Thoothukudi (Tuticorin), Tamil Nadu, India, supplying edible, industrial, pickling and aquaculture salt in bulk.',
+  foundingDate: company.founded,
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo.png`,
   image: DEFAULT_IMAGE,

@@ -99,7 +99,7 @@ const About = () => {
                     transition={{ delay: 0.2 }}
                     style={{ maxWidth: '580px', margin: '0 auto 50px', color: 'var(--color-text-muted)', fontSize: '14px', lineHeight: '1.6' }}
                 >
-                    Pioneering solar brine crystallization standards in Tuticorin since 1965, blending artisanal coastal evaporation with modern chemical analytics.
+                    Pioneering solar brine crystallization standards in Tuticorin since 1998, blending artisanal coastal evaporation with modern chemical analytics.
                 </motion.p>
             </div>
 
@@ -245,7 +245,7 @@ const About = () => {
             <div style={{ maxWidth: '1024px', margin: '0 auto' }}>
                 <Section title="Our Promise" image="https://commons.wikimedia.org/wiki/Special:FilePath/Salt_crystals_on_the_hand.jpg">
                     <p>
-                        Purity above all. Whether supplying a professional kitchen or feeding an industrial chemical refinery, Ramesh Salt delivers uncompromised consistency backed by sixty years of regional trust.
+                        Purity above all. Whether supplying a professional kitchen or feeding an industrial chemical refinery, Ramesh Salt delivers uncompromised consistency backed by regional trust since 1998.
                     </p>
                 </Section>
             </div>
